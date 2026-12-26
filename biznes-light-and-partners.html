@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light &amp; Partners — бизнес целиком</title>
+<meta name="description" content="Light & Partners: весь бизнес на одной странице по материалам репозитория — клиент, продукт, процесс, документы, экономика, правила онтологии.">
+<style>
+  :root{
+    --paper:#F2F3EE; --paper-2:#E7EAE4; --card:#FCFCF8;
+    --ink:#14212B; --soft:#46545F; --line:#C3C7BE;
+    --red:#B4361F; --blue:#1F5A80; --green:#1D6647; --ochre:#97520F; --violet:#6B4A8A;
+    --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62}
+  ::selection{background:var(--ink);color:var(--paper)}
+  a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .sans{font-family:var(--sans)}
+
+  header.top{border-bottom:1px solid var(--ink)}
+  header.top .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+  .brand b{font:700 24px/1 var(--sans);letter-spacing:-.01em}
+  .brand span{font:400 13px/1 var(--sans);color:var(--soft)}
+  nav.menu{display:flex;gap:20px;flex-wrap:wrap;font:500 14px/1.4 var(--sans)}
+  nav.menu a{text-decoration:none;color:var(--soft)}
+  nav.menu a:hover{color:var(--ink);text-decoration:underline}
+
+  .hero{padding:68px 0 58px;border-bottom:1px solid var(--ink)}
+  .hero .wrap{display:grid;grid-template-columns:1.35fr .85fr;gap:56px;align-items:start}
+  .kicker{font:600 14px/1.4 var(--sans);color:var(--soft);margin:0 0 22px}
+  h1{font:700 clamp(34px,4.4vw,56px)/1.06 var(--sans);letter-spacing:-.025em;margin:0 0 26px;max-width:17ch}
+  .lead{font-size:20px;margin:0 0 20px;max-width:50ch;color:#22303b}
+  .lead.small{font-size:16px;color:var(--soft);margin-bottom:0}
+
+  .stamp{border:1.5px solid var(--ink);background:var(--card)}
+  .stamp h2{font:700 13px/1 var(--sans);letter-spacing:.06em;color:var(--soft);margin:0;padding:14px 18px;border-bottom:1px solid var(--ink)}
+  .stamp dl{margin:0}
+  .stamp .row{display:grid;grid-template-columns:118px 1fr;border-bottom:1px solid var(--line)}
+  .stamp .row:last-child{border-bottom:0}
+  .stamp dt{font:600 13px/1.35 var(--sans);color:var(--soft);padding:12px 14px 12px 18px;border-right:1px solid var(--line)}
+  .stamp dd{margin:0;font:400 14.5px/1.4 var(--serif);padding:11px 16px}
+
+  section{padding:72px 0;border-bottom:1px solid var(--ink)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin:0 0 30px}
+  .sec-num{font:600 14px/1 var(--sans);color:var(--red);min-width:28px}
+  h2{font:700 clamp(26px,3.2vw,40px)/1.12 var(--sans);letter-spacing:-.02em;margin:0;max-width:30ch}
+  .intro{font-size:20px;max-width:64ch;margin:0 0 38px;color:#22303b}
+
+  /* бизнес-модель */
+  .canvas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);background:var(--card)}
+  .canvas .cell{padding:20px 22px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .canvas .cell:nth-child(3n){border-right:0}
+  .canvas .cell:nth-last-child(-n+3){border-bottom:0}
+  .canvas h3{font:700 15px/1.25 var(--sans);margin:0 0 8px}
+  .canvas p{margin:0;font-size:15.5px;color:#2f3d49}
+  .canvas .cell.core{background:var(--paper-2)}
+  .canvas .tag{display:block;font:600 11px/1 var(--sans);color:var(--soft);margin-bottom:8px;letter-spacing:.04em}
+
+  /* шаги */
+  ol.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+  ol.steps li{display:grid;grid-template-columns:64px 250px 1fr 190px;gap:22px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+  ol.steps .n{font:700 26px/1 var(--sans);color:var(--soft);letter-spacing:-.02em}
+  ol.steps h3{font:700 19px/1.25 var(--sans);margin:2px 0 0}
+  ol.steps p{margin:0;color:#2f3d49;font-size:17px;max-width:52ch}
+  .who{display:inline-block;font:600 12.5px/1 var(--sans);padding:5px 9px;border:1px solid var(--line);background:var(--card);margin:2px 6px 2px 0}
+  .who.obm{color:var(--blue);border-color:var(--blue)}
+  .who.arh{color:var(--green);border-color:var(--green)}
+  .who.zak{color:var(--ochre);border-color:var(--ochre)}
+  .doc-note{font:400 13.5px/1.4 var(--sans);color:var(--soft)}
+
+  /* таблицы */
+  table{width:100%;border-collapse:collapse;font:400 16px/1.4 var(--serif)}
+  th{font:600 13px/1.3 var(--sans);color:#fff;background:var(--ink);text-align:left;padding:10px 12px;vertical-align:bottom}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  tr.total td{font-weight:700;border-top:1.5px solid var(--ink)}
+  .muted{color:var(--soft);font-size:14px;font-family:var(--sans)}
+  .tbl-wrap{overflow-x:auto}
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+
+  /* цепочка оплаты */
+  .flow{display:flex;flex-wrap:wrap;margin:0 0 36px;border:1.5px solid var(--ink);background:var(--card)}
+  .flow .step{flex:1 1 170px;padding:14px 18px;border-right:1px solid var(--line)}
+  .flow .step:last-child{border-right:0;background:var(--paper-2)}
+  .flow b{display:block;font:700 15.5px/1.3 var(--sans)}
+  .flow span{display:block;font-size:13.5px;color:var(--soft);line-height:1.4;margin-top:4px}
+
+  /* правила */
+  ul.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);columns:2;column-gap:44px}
+  ul.rules li{break-inside:avoid;padding:14px 0;border-bottom:1px solid var(--line);font-size:16.5px;color:#2f3d49}
+  ul.rules li b{font-family:var(--sans);font-size:15.5px}
+
+  /* активы */
+  .assets{display:grid;grid-template-columns:repeat(2,1fr);gap:0 44px}
+  .asset{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .asset .mk{font:700 13px/1.7 var(--sans);color:var(--soft)}
+  .asset b{font:700 16.5px/1.3 var(--sans);display:block;margin-bottom:2px}
+  .asset p{margin:0;font-size:15.5px;color:#2f3d49}
+
+  .gaps{margin:0;padding:0;list-style:none}
+  .gaps li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16.5px;color:#2f3d49}
+  .gaps li b{font-family:var(--sans);font-size:15.5px}
+
+  footer{border-top:1px solid var(--ink);padding:26px 0 40px;font:400 13px/1.5 var(--sans);color:var(--soft)}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+  @media (max-width:920px){
+    .hero .wrap{grid-template-columns:1fr;gap:36px}
+    .canvas{grid-template-columns:1fr}
+    .canvas .cell{border-right:0}
+    .canvas .cell:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+    .canvas .cell:last-child{border-bottom:0}
+    ol.steps li{grid-template-columns:48px 1fr;gap:6px 16px}
+    ol.steps li p, ol.steps li .doc-note{grid-column:2}
+    .two{grid-template-columns:1fr}
+    ul.rules{columns:1}
+    .assets{grid-template-columns:1fr}
+  }
+  @media print{
+    nav.menu{display:none}
+    section{padding:26px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>Light &amp; Partners</b><span>бизнес целиком · по материалам репозитория</span></a>
+    <nav class="menu" aria-label="Разделы страницы">
+      <a href="#canvas">Бизнес-модель</a>
+      <a href="#process">Как идёт заказ</a>
+      <a href="#money">Экономика</a>
+      <a href="#rules">Правила</a>
+      <a href="#assets">Материалы</a>
+      <a href="#gaps">Границы</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top" class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Light &amp; Partners · учебная сборка по репозиторию light-and-partners</p>
+      <h1>Дизайн-бюро продаёт проверенные чертежи помещения</h1>
+      <p class="lead">Заказчик заказывает проект. Обмерщик снимает размеры и готовит обмерный план и схему высот. Архитектор проверяет версию чертежа: есть замечания — обмерщик дорабатывает, нет — чертежи передаются заказчику по акту. Оплата проходит по договору.</p>
+      <p class="lead small">Ниже — весь бизнес на одной странице: только то, что есть в материалах репозитория: онтология «Модель.owl», сайт, схема, юнит-экономика, памятка обмерщика и граф онтологии.</p>
+    </div>
+    <aside class="stamp" aria-label="Паспорт бизнеса">
+      <h2>Паспорт бизнеса</h2>
+      <dl>
+        <div class="row"><dt>Компания</dt><dd>Light &amp; Partners — дизайн-бюро</dd></div>
+        <div class="row"><dt>Клиент</dt><dd>заказчик: заказывает проект, подписывает договор</dd></div>
+        <div class="row"><dt>Продукт</dt><dd>обмерный план и схема высот — версия чертежа</dd></div>
+        <div class="row"><dt>Кто делает</dt><dd>обмерщик — обмеры и доработка; архитектор — проверка и передача</dd></div>
+        <div class="row"><dt>Результат</dt><dd>чертежи переданы заказчику, акт подтверждает передачу</dd></div>
+        <div class="row"><dt>Деньги</dt><dd>договор с заказчиком → счёт → платёжное поручение → банковская операция → зачтено по договору</dd></div>
+        <div class="row"><dt>Управление</dt><dd>онтология процесса: 31 класс, 46 объектных свойств, 20 свойств-значений</dd></div>
+      </dl>
+    </aside>
+  </div>
+</div>
+
+<section id="canvas">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">1</span><h2>Бизнес-модель на одном листе</h2></div>
+    <p class="intro">Девять блоков: кому продаём, что даём, как доставляем, кто помогает, на чём зарабатываем и что тратим.</p>
+    <div class="canvas">
+      <div class="cell">
+        <span class="tag">КЛИЕНТЫ</span>
+        <h3>Заказчики</h3>
+        <p>Заказчик заказывает проект и подписывает договор. Помещение находится в корпусе по адресу; выезд — по условию допуска.</p>
+      </div>
+      <div class="cell core">
+        <span class="tag">ЦЕННОСТЬ</span>
+        <h3>Проверенные чертежи</h3>
+        <p>Обмерный план и схема высот, проверенные архитектором и переданные заказчику по акту. Без замечаний — версия одобрена; с замечаниями — доработка до одобрения.</p>
+      </div>
+      <div class="cell">
+        <span class="tag">КАНАЛЫ</span>
+        <h3>Заявка и сайт</h3>
+        <p>Заявка на обмеры — её оформляет обмерщик; сайт-презентация с описанием заказа и схемой работы.</p>
+      </div>
+      <div class="cell">
+        <span class="tag">ОТНОШЕНИЯ</span>
+        <h3>Договор и акт</h3>
+        <p>Договор с заказчиком — основание проекта; приложение задаёт условие выезда; передача подтверждается актом.</p>
+      </div>
+      <div class="cell">
+        <span class="tag">ДОХОДЫ</span>
+        <h3>Сумма договора</h3>
+        <p>Выручка проекта — сумма договора с заказчиком. Счёт → платёжное поручение → банковская операция → зачтено по договору.</p>
+      </div>
+      <div class="cell">
+        <span class="tag">РЕСУРСЫ</span>
+        <h3>Онтология и регламент</h3>
+        <p>Модель процесса «Модель.owl», схема работы, памятка обмерщика, шаблоны документов, расчётная таблица.</p>
+      </div>
+      <div class="cell">
+        <span class="tag">ДЕЙСТВИЯ</span>
+        <h3>Четыре этапа</h3>
+        <p>Обмеры → Проверка → (Доработка → Проверка…) → Передача. Первый этап проекта — обмеры, последний — передача.</p>
+      </div>
+      <div class="cell">
+        <span class="tag">ПАРТНЁРЫ</span>
+        <h3>Обмерщик и архитектор</h3>
+        <p>Специалисты-исполнители этапов. С ними бюро заключает договор с исполнителем: подрядчик — специалист, договор поручает этап.</p>
+      </div>
+      <div class="cell">
+        <span class="tag">ИЗДЕРЖКИ</span>
+        <h3>Субподряд и налог</h3>
+        <p>Оплата этапов: обмеры, проверка, доработка, передача. Плюс налог с выручки — допущение вне онтологии.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">2</span><h2>Как идёт заказ</h2></div>
+    <p class="intro">Семь шагов от договора до акта. Если на проверке есть замечания, проект возвращается на доработку и снова проверяется — передача возможна только без замечаний.</p>
+    <ol class="steps">
+      <li>
+        <div class="n">01</div>
+        <div><h3>Договор с заказчиком</h3><span class="who zak">заказчик</span></div>
+        <p>Заказчик заказывает проект и подписывает договор. Договор — основание проекта, сторона — дизайн-бюро.</p>
+        <div class="doc-note">документ: договор с заказчиком</div>
+      </li>
+      <li>
+        <div class="n">02</div>
+        <div><h3>Приложение и условие выезда</h3><span class="who">приложение к договору</span></div>
+        <p>Приложение задаёт условие выезда: допуск (начало и окончание) и помещение, расположенное в корпусе по адресу.</p>
+        <div class="doc-note">документ: приложение к договору</div>
+      </li>
+      <li>
+        <div class="n">03</div>
+        <div><h3>Заявка на обмеры</h3><span class="who obm">обмерщик</span></div>
+        <p>Обмерщик оформляет заявку: помещение и запрошенный период. Заявка сверяется с условием выезда.</p>
+        <div class="doc-note">документ: заявка на обмеры</div>
+      </li>
+      <li>
+        <div class="n">04</div>
+        <div><h3>Обмеры</h3><span class="who obm">обмерщик</span></div>
+        <p>Обмерщик выполняет этап по договору с исполнителем. Материал этапа — обмерный план и схема высот; они фиксируются как версия чертежа.</p>
+        <div class="doc-note">результат: обмерный план, схема высот → версия чертежа</div>
+      </li>
+      <li>
+        <div class="n">05</div>
+        <div><h3>Проверка</h3><span class="who arh">архитектор</span></div>
+        <p>Архитектор проверяет версию чертежа. При замечаниях обмерщик устраняет их и выпускает новую версию — она заменяет прежнюю и снова идёт на проверку. Без замечаний версия одобрена.</p>
+        <div class="doc-note">документ: замечание к версии</div>
+      </li>
+      <li>
+        <div class="n">06</div>
+        <div><h3>Передача</h3><span class="who arh">архитектор</span> <span class="who zak">заказчик</span></div>
+        <p>Архитектор передаёт одобренную версию заказчику — получателю передачи.</p>
+        <div class="doc-note">передаваемая версия чертежа</div>
+      </li>
+      <li>
+        <div class="n">07</div>
+        <div><h3>Акт и оплата</h3><span class="who">акт</span> <span class="who">оплата</span></div>
+        <p>Акт подтверждает передачу. Оплата: счёт → платёжное поручение → банковская операция → зачтено по договору.</p>
+        <div class="doc-note">документы: акт, счёт, платёжное поручение, банковская операция</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="money">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">3</span><h2>Экономика проекта</h2></div>
+    <p class="intro">Юнит-экономика одного проекта из расчётной таблицы. Числа — демонстрационные: онтология задаёт структуру, значения заменяются на листе «Параметры».</p>
+    <div class="two">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Статья</th><th class="num">Кол-во</th><th class="num">Ставка, ₽</th><th class="num">Сумма, ₽</th></tr></thead>
+          <tbody>
+            <tr><td>Выручка — договор с заказчиком</td><td class="num">1</td><td class="num">480 000</td><td class="num">480 000</td></tr>
+            <tr><td>Обмеры — обмерщик</td><td class="num">1</td><td class="num">45 000</td><td class="num">45 000</td></tr>
+            <tr><td>Проверка — архитектор</td><td class="num">2</td><td class="num">15 000</td><td class="num">30 000</td></tr>
+            <tr><td>Доработка — обмерщик</td><td class="num">1</td><td class="num">20 000</td><td class="num">20 000</td></tr>
+            <tr><td>Передача — архитектор</td><td class="num">1</td><td class="num">5 000</td><td class="num">5 000</td></tr>
+            <tr><td>Прочие прямые расходы</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr class="total"><td>Итого расходы</td><td></td><td></td><td class="num">100 000</td></tr>
+            <tr class="total"><td>Маржинальная прибыль · 79,2%</td><td></td><td></td><td class="num">380 000</td></tr>
+            <tr><td>Налог с выручки (6%, допущение)</td><td></td><td></td><td class="num">28 800</td></tr>
+            <tr class="total"><td>Чистая прибыль · 73,2%</td><td></td><td></td><td class="num">351 200</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Циклов доработки</th><th class="num">Маржа</th><th class="num">Чистая прибыль</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td class="num">86,5%</td><td class="num">386 200 ₽</td></tr>
+            <tr><td>1</td><td class="num">79,2%</td><td class="num">351 200 ₽</td></tr>
+            <tr><td>2</td><td class="num">71,9%</td><td class="num">316 200 ₽</td></tr>
+            <tr><td>3</td><td class="num">64,6%</td><td class="num">281 200 ₽</td></tr>
+            <tr><td>4</td><td class="num">57,3%</td><td class="num">246 200 ₽</td></tr>
+            <tr><td>5</td><td class="num">50,0%</td><td class="num">211 200 ₽</td></tr>
+            <tr><td>6</td><td class="num">42,7%</td><td class="num">176 200 ₽</td></tr>
+            <tr><td>7</td><td class="num">35,4%</td><td class="num">141 200 ₽</td></tr>
+            <tr><td>8</td><td class="num">28,1%</td><td class="num">106 200 ₽</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin-top:10px">Один цикл «доработка + повторная проверка» стоит 35 000 ₽. Проект выдерживает 11 циклов до нулевой маржи. Бюджет субподряда при целевой марже 25% — 360 000 ₽; запас к бюджету — 260 000 ₽.</p>
+      </div>
+    </div>
+    <div class="flow" aria-label="Цепочка оплаты" style="margin-top:40px">
+      <div class="step"><b>Счёт</b><span>оформлен по договору · основание платежа</span></div>
+      <div class="step"><b>Платёжное поручение</b><span>основание — счёт · статус поручения</span></div>
+      <div class="step"><b>Банковская операция</b><span>дата и номер · исполнение поручения</span></div>
+      <div class="step"><b>Зачтено по договору</b><span>оплата закрыта</span></div>
+    </div>
+    <p class="muted">Пример реестра оплат: выставлено счетов на 480 000 ₽ (СЧ-001 и СЧ-002 по 240 000 ₽); зачтено по договору 240 000 ₽; дебиторская задолженность 240 000 ₽ — 50% договора, статус «частично оплачено».</p>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">4</span><h2>Правила, по которым работает бизнес</h2></div>
+    <p class="intro">Ограничения из онтологии — то, что нельзя нарушить в процессе. Они зашиты в модель и в граф.</p>
+    <ul class="rules">
+      <li><b>Исполнитель этапа — один.</b> У каждого этапа ровно один исполнитель-специалист: обмеры и доработка — обмерщик, проверка и передача — архитектор.</li>
+      <li><b>Рамки проекта.</b> У проекта первый этап — обмеры, последний — передача.</li>
+      <li><b>Передача — только без замечаний.</b> Проверка без замечаний ведёт к передаче; при замечаниях — к доработке.</li>
+      <li><b>Новая версия заменяет прежнюю.</b> Отношение замены асимметрично и иррефлексивно; доработка выпускает новую версию, которая снова идёт на проверку.</li>
+      <li><b>Допуск — из приложения.</b> Условие выезда задаёт период допуска для ровно одного помещения; помещение расположено ровно в одном корпусе.</li>
+      <li><b>Заявка привязана к помещению.</b> У заявки ровно одно помещение; заявка сверяется с условием выезда.</li>
+      <li><b>Заказчик — по цепочке.</b> Заказчик проекта определяется через основание проекта и заказчика договора (цепь свойств).</li>
+      <li><b>Чертежи передаёт исполнитель передачи.</b> Цепь «выполняет → получатель» выводит свойство «передаёт чертежи».</li>
+      <li><b>Оплата закрывается операцией.</b> Только банковская операция, зачтённая по договору, закрывает платёж; счёт — основание платёжного поручения.</li>
+      <li><b>Субподряд — договор с исполнителем.</b> Подрядчик — специалист; договор поручает этап и относится к проекту.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="assets">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">5</span><h2>Из чего собран бизнес: материалы</h2></div>
+    <p class="intro">Шесть активов репозитория, по которым собрана эта страница.</p>
+    <div class="assets">
+      <div class="asset"><span class="mk">01</span><div><b><a href="model.owl">model.owl — онтология процесса</a></b><p>31 класс, 19 связей SubClassOf, 46 объектных свойств, 20 свойств-значений. Исходная модель: участники, этапы, результаты, документы, оплата.</p></div></div>
+      <div class="asset"><span class="mk">02</span><div><b><a href="index.html">index.html — сайт-презентация</a></b><p>Чем занимается бюро, как идёт заказ, что получает заказчик, участники, документы и оплата.</p></div></div>
+      <div class="asset"><span class="mk">03</span><div><b><a href="shema-raboty-kompanii.svg">shema-raboty-kompanii.svg — схема работы</a></b><p>Договор → приложение → условие выезда → заявка → обмеры → проверка → доработка/передача → акт; оплата.</p></div></div>
+      <div class="asset"><span class="mk">04</span><div><b><a href="unit-ekonomika-proekta.xlsx">unit-ekonomika-proekta.xlsx — юнит-экономика</a></b><p>5 листов: памятка, параметры, юнит-экономика, циклы доработки, оплата по договору; 91 формула.</p></div></div>
+      <div class="asset"><span class="mk">05</span><div><b><a href="pamyatka-obmershchika.docx">pamyatka-obmershchika.docx — памятка обмерщика</a></b><p>Что делает обмерщик по ходу заказа: заявка, обмеры, доработка, документы.</p></div></div>
+      <div class="asset"><span class="mk">06</span><div><b><a href="ontologiya-graf.html">ontologiya-graf.html — граф онтологии</a></b><p>Интерактивный граф: поиск, фильтр связей, карточка класса с ограничениями. Статичная версия — <a href="ontologiya-graf.svg">ontologiya-graf.svg</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gaps" style="border-bottom:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">6</span><h2>Чего в материалах нет</h2></div>
+    <p class="intro">Границы: что материалы репозитория не описывают и что взято как допущение.</p>
+    <ul class="gaps">
+      <li><b>Рынок и спрос.</b> Нет данных о рынке, конкурентах, ёмкости и источниках заказов — только описание процесса и экономики одного проекта.</li>
+      <li><b>Цены.</b> Сумма договора и ставки этапов — демонстрационные числа; прайса и методики ценообразования в модели нет.</li>
+      <li><b>Реквизиты и контакты.</b> Название компании, адрес, почта, телефон, организационная форма в онтологии не заданы.</li>
+      <li><b>Штат и налоги.</b> Доля аванса, налог с выручки (УСН «доходы») и целевая маржинальность — финансовые допущения вне онтологии; штатное расписание не описано.</li>
+      <li><b>Маркетинг.</b> Канал — сайт-презентация и заявка на обмеры; реклама, воронка и продажи не описаны.</li>
+      <li><b>Юридические условия.</b> Состав договора и приложения не раскрыт: модель называет документы и их связи, но не текст условий.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Light &amp; Partners · бизнес целиком · собрано по материалам репозитория light-and-partners</span>
+    <span>Источник: онтология «Модель.owl» · числа демонстрационные</span>
+  </div>
+</footer>
+
+</body>
+</html>
