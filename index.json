@@ -1,0 +1,560 @@
+{
+ "repository": "Sdgit77/light-and-partners",
+ "branch": "main",
+ "site": "https://sdgit77.github.io/light-and-partners/",
+ "company": {
+  "name": "Light & Partners",
+  "profile": "проектно-инженерная компания в области строительства",
+  "website": "https://lightpartners.ru"
+ },
+ "generated": "2026-12-26",
+ "stats": {
+  "files": 1223,
+  "dirs": 58,
+  "total_kb": 107684,
+  "by_ext": {
+   "md": 1189,
+   "pdf": 21,
+   "html": 4,
+   "svg": 2,
+   "zip": 2,
+   "pptx": 2,
+   "owl": 1,
+   "docx": 1,
+   "xlsx": 1
+  }
+ },
+ "agents": [
+  {
+   "id": "ontologiya",
+   "name": "Агент 1 — «Онтология»",
+   "card": "agent-1-ontologiya.md",
+   "zone": [
+    "model.owl",
+    "ontologiya-graf.html",
+    "ontologiya-graf.svg"
+   ],
+   "questions": [
+    "кто исполнитель этапа",
+    "что ведёт к передаче",
+    "какие ограничения у класса",
+    "что выводится из цепочек свойств"
+   ]
+  },
+  {
+   "id": "biznes",
+   "name": "Агент 2 — «Бизнес»",
+   "card": "agent-2-biznes.md",
+   "zone": [
+    "index.html",
+    "shema-raboty-kompanii.svg",
+    "unit-ekonomika-proekta.xlsx",
+    "pamyatka-obmershchika.docx",
+    "biznes-light-and-partners.html",
+    "biznes-po-kursu.html",
+    "README.md",
+    "INDEX.md"
+   ],
+   "questions": [
+    "чем занимается компания",
+    "как идёт заказ",
+    "что получает заказчик",
+    "сколько стоит проект",
+    "как проходит оплата"
+   ]
+  },
+  {
+   "id": "znaniya",
+   "name": "Агент 3 — «Машина знаний»",
+   "card": "agent-3-znaniya.md",
+   "zone": [
+    "skolkovo/"
+   ],
+   "questions": [
+    "что сказал спикер на занятии",
+    "где найти слайд или кадр",
+    "что означает термин курса",
+    "что такое модульная архитектура и машина знаний"
+   ]
+  }
+ ],
+ "root_files": [
+  {
+   "path": "README.md",
+   "size": null,
+   "agent": "biznes",
+   "title": "вход в репозиторий"
+  },
+  {
+   "path": "INDEX.md",
+   "size": null,
+   "agent": "biznes",
+   "title": "общий индекс репозитория и три агента"
+  },
+  {
+   "path": "index.json",
+   "size": null,
+   "agent": "biznes",
+   "title": "машиночитаемый индекс репозитория"
+  },
+  {
+   "path": "agent-1-ontologiya.md",
+   "size": null,
+   "agent": "ontologiya",
+   "title": "карточка агента «Онтология»"
+  },
+  {
+   "path": "agent-2-biznes.md",
+   "size": null,
+   "agent": "biznes",
+   "title": "карточка агента «Бизнес»"
+  },
+  {
+   "path": "agent-3-znaniya.md",
+   "size": null,
+   "agent": "znaniya",
+   "title": "карточка агента «Машина знаний»"
+  },
+  {
+   "path": "index.html",
+   "size": 34864,
+   "agent": "biznes",
+   "title": "сайт-презентация: чем занимается бюро, как идёт заказ, что получает заказчик"
+  },
+  {
+   "path": "shema-raboty-kompanii.svg",
+   "size": 11574,
+   "agent": "biznes",
+   "title": "схема работы компании"
+  },
+  {
+   "path": "unit-ekonomika-proekta.xlsx",
+   "size": 17357,
+   "agent": "biznes",
+   "title": "юнит-экономика: 5 листов, 91 формула"
+  },
+  {
+   "path": "pamyatka-obmershchika.docx",
+   "size": 11812,
+   "agent": "biznes",
+   "title": "памятка обмерщика"
+  },
+  {
+   "path": "biznes-light-and-partners.html",
+   "size": 30360,
+   "agent": "biznes",
+   "title": "бизнес целиком: бизнес-модель, процесс, экономика, правила онтологии, границы"
+  },
+  {
+   "path": "biznes-po-kursu.html",
+   "size": 41004,
+   "agent": "biznes",
+   "title": "бизнес по материалам курса «Директор по ИИ»"
+  },
+  {
+   "path": "model.owl",
+   "size": 17382,
+   "agent": "ontologiya",
+   "title": "онтология процесса, OWL"
+  },
+  {
+   "path": "ontologiya-graf.html",
+   "size": 97207,
+   "agent": "ontologiya",
+   "title": "интерактивный граф онтологии"
+  },
+  {
+   "path": "ontologiya-graf.svg",
+   "size": 65431,
+   "agent": "ontologiya",
+   "title": "статичный граф онтологии"
+  }
+ ],
+ "ontology": {
+  "file": "model.owl",
+  "classes": 31,
+  "subclass_of": 19,
+  "object_properties": 45,
+  "object_edges": 46,
+  "data_properties": 15,
+  "data_links": 20,
+  "inverse_pairs": 2
+ },
+ "skolkovo": {
+  "files": 1213,
+  "kb": 107360,
+  "course": "СКОЛКОВО · Директор по ИИ",
+  "modules": {
+   "m1": {
+    "dates": "19–22 ноября 2026",
+    "topic": "AI-native стратегия",
+    "lectures": 20,
+    "slides": 444,
+    "frames": 102
+   },
+   "m2": {
+    "dates": "24–26 декабря 2026",
+    "topic": "машина знаний",
+    "lectures": 14,
+    "slides": 400,
+    "frames": 187,
+    "schemas": 2
+   }
+  },
+  "docs": [
+   {
+    "path": "skolkovo/README.md",
+    "title": "вход: расписание занятий по дням"
+   },
+   {
+    "path": "skolkovo/summaries.md",
+    "title": "краткие содержания занятий"
+   },
+   {
+    "path": "skolkovo/index.md",
+    "title": "подробное оглавление"
+   },
+   {
+    "path": "skolkovo/presentations.md",
+    "title": "презентации и пособия"
+   },
+   {
+    "path": "skolkovo/frames.md",
+    "title": "описания кадров"
+   },
+   {
+    "path": "skolkovo/glossary.md",
+    "title": "глоссарий: 248 терминов"
+   },
+   {
+    "path": "skolkovo/projects.md",
+    "title": "групповые проекты"
+   },
+   {
+    "path": "skolkovo/schedule/m1.md",
+    "title": "расписание модуля 1"
+   },
+   {
+    "path": "skolkovo/schedule/m2.md",
+    "title": "расписание модуля 2"
+   }
+  ],
+  "speakers": [
+   "verkhovsky",
+   "gureev",
+   "domanitsky",
+   "kantor",
+   "klochko",
+   "maytak",
+   "makin",
+   "neychev",
+   "petukhov",
+   "sebrant"
+  ],
+  "slide_authors": {
+   "m1": {
+    "petukhov": 115,
+    "gureev": 106,
+    "kantor": 88,
+    "verkhovsky": 42,
+    "sebrant": 37,
+    "klochko": 36,
+    "makin": 16,
+    "other": 4
+   },
+   "m2": {
+    "klochko": 173,
+    "domanitsky": 91,
+    "maytak": 60,
+    "opening": 28,
+    "gureev": 26,
+    "workbook": 16,
+    "klochko-demo": 3,
+    "banks": 1,
+    "production": 1,
+    "rock-pro": 1
+   }
+  },
+  "media": {
+   "m1": 12,
+   "m2": 13,
+   "pdf": 21,
+   "pptx": 2,
+   "zip": 2
+  },
+  "lectures": [
+   {
+    "module": "m1",
+    "date": "2026-11-19",
+    "time": "09:00",
+    "speaker": "verkhovsky",
+    "title": "Установка на модуль",
+    "path": "skolkovo/m1/lectures/2026-11-19-0900-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-19",
+    "time": "09:30",
+    "speaker": "sebrant",
+    "title": "Будущее ИИ. Куда мы движемся?",
+    "path": "skolkovo/m1/lectures/2026-11-19-0930-sebrant.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-19",
+    "time": "11:15",
+    "speaker": "klochko",
+    "title": "AI-nomics. Переход к AI-native",
+    "path": "skolkovo/m1/lectures/2026-11-19-1115-klochko.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-19",
+    "time": "14:15",
+    "speaker": "verkhovsky",
+    "title": "Позиционирование участников",
+    "path": "skolkovo/m1/lectures/2026-11-19-1415-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-19",
+    "time": "15:30",
+    "speaker": "verkhovsky",
+    "title": "Установка на проектную работу. Постановка целей",
+    "path": "skolkovo/m1/lectures/2026-11-19-1530-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-20",
+    "time": "10:00",
+    "speaker": "verkhovsky",
+    "title": "Рефлексия",
+    "path": "skolkovo/m1/lectures/2026-11-20-1000-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-20",
+    "time": "11:00",
+    "speaker": "kantor",
+    "title": "От ИИ-стратегии к стратегии агентной платформы",
+    "path": "skolkovo/m1/lectures/2026-11-20-1100-kantor.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-20",
+    "time": "14:00",
+    "speaker": "makin",
+    "title": "AI-First → Agent-First компания",
+    "path": "skolkovo/m1/lectures/2026-11-20-1400-makin.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-20",
+    "time": "16:15",
+    "speaker": "verkhovsky",
+    "title": "Установка на проектную работу. Внешний анализ ситуации технологического развития компании",
+    "path": "skolkovo/m1/lectures/2026-11-20-1615-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-20",
+    "time": "19:00",
+    "speaker": "verkhovsky",
+    "title": "Доклады групп",
+    "path": "skolkovo/m1/lectures/2026-11-20-1900-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-21",
+    "time": "10:00",
+    "speaker": "verkhovsky",
+    "title": "Рефлексия",
+    "path": "skolkovo/m1/lectures/2026-11-21-1000-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-21",
+    "time": "11:15",
+    "speaker": "gureev",
+    "title": "Перенос мыслительной работы человека на машину",
+    "path": "skolkovo/m1/lectures/2026-11-21-1115-gureev.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-21",
+    "time": "14:15",
+    "speaker": "petukhov",
+    "title": "Взгляд на AI-native",
+    "path": "skolkovo/m1/lectures/2026-11-21-1415-petukhov.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-21",
+    "time": "16:15",
+    "speaker": "verkhovsky",
+    "title": "Завершение дня 21.11: договорённости после лекции Петухова",
+    "path": "skolkovo/m1/lectures/2026-11-21-1615-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-21",
+    "time": "17:15",
+    "speaker": "verkhovsky",
+    "title": "Установка на групповую работу после перерыва",
+    "path": "skolkovo/m1/lectures/2026-11-21-1715-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-21",
+    "time": "19:00",
+    "speaker": "verkhovsky",
+    "title": "Доклады групп",
+    "path": "skolkovo/m1/lectures/2026-11-21-1900-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-22",
+    "time": "10:00",
+    "speaker": "verkhovsky",
+    "title": "Рефлексия",
+    "path": "skolkovo/m1/lectures/2026-11-22-1000-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-22",
+    "time": "11:00",
+    "speaker": "verkhovsky",
+    "title": "Видение целевого образа компании после целевой трансформации",
+    "path": "skolkovo/m1/lectures/2026-11-22-1100-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-22",
+    "time": "17:20",
+    "speaker": "verkhovsky",
+    "title": "Доклады",
+    "path": "skolkovo/m1/lectures/2026-11-22-1720-verkhovsky.md"
+   },
+   {
+    "module": "m1",
+    "date": "2026-11-22",
+    "time": "18:20",
+    "speaker": "verkhovsky",
+    "title": "Рефлексия всего модуля",
+    "path": "skolkovo/m1/lectures/2026-11-22-1820-verkhovsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-24",
+    "time": "10:00",
+    "speaker": "verkhovsky",
+    "title": "Открытие модуля 2. Машина знаний компании",
+    "path": "skolkovo/m2/lectures/2026-12-24-1000-verkhovsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-24",
+    "time": "10:30",
+    "speaker": "domanitsky",
+    "title": "Модульная архитектура как основа агентской трансформации. Утренняя часть и обсуждение",
+    "path": "skolkovo/m2/lectures/2026-12-24-1030-domanitsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-24",
+    "time": "12:30",
+    "speaker": "domanitsky",
+    "title": "Модульная архитектура. Учёт, карта состояний и бизнес-эффекты",
+    "path": "skolkovo/m2/lectures/2026-12-24-1230-domanitsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-24",
+    "time": "15:00",
+    "speaker": "verkhovsky",
+    "title": "Проектное задание. Декомпозиция компании на модули",
+    "path": "skolkovo/m2/lectures/2026-12-24-1500-verkhovsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-24",
+    "time": "17:15",
+    "speaker": "verkhovsky",
+    "title": "Разбор групповых проектов. Производство и закупки, банки и платёжные системы",
+    "path": "skolkovo/m2/lectures/2026-12-24-1715-verkhovsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-24",
+    "time": "19:00",
+    "speaker": "verkhovsky",
+    "title": "Рефлексия дня. Логистика, торговля и скорость создания ценности",
+    "path": "skolkovo/m2/lectures/2026-12-24-1900-verkhovsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-25",
+    "time": "10:00",
+    "speaker": "verkhovsky",
+    "title": "Рефлексия и установка на день. Модули, контекст и работа агента",
+    "path": "skolkovo/m2/lectures/2026-12-25-1000-verkhovsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-25",
+    "time": "10:30",
+    "speaker": "gureev",
+    "title": "Онтология и способы её создания. От факта к графу знаний",
+    "path": "skolkovo/m2/lectures/2026-12-25-1030-gureev.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-25",
+    "time": "12:30",
+    "speaker": "gureev",
+    "title": "Онтология и способы её создания. Правила OWL и практикум по согласованию моделей",
+    "path": "skolkovo/m2/lectures/2026-12-25-1230-gureev.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-25",
+    "time": "15:30",
+    "speaker": "neychev",
+    "title": "Корпоративное знание и ИИ. Почему сильной модели мало",
+    "path": "skolkovo/m2/lectures/2026-12-25-1530-neychev.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-25",
+    "time": "17:15",
+    "speaker": "verkhovsky",
+    "title": "Проектное задание. Как связать онтологии четырёх доменов",
+    "path": "skolkovo/m2/lectures/2026-12-25-1715-verkhovsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-26",
+    "time": "10:00",
+    "speaker": "verkhovsky",
+    "title": "Рефлексия и установка на день. Рабочее место агента и границы модулей",
+    "path": "skolkovo/m2/lectures/2026-12-26-1000-verkhovsky.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-26",
+    "time": "10:30",
+    "speaker": "klochko",
+    "title": "Данные и корпоративная онтология. От инвентаризации к модели бизнеса",
+    "path": "skolkovo/m2/lectures/2026-12-26-1030-klochko.md"
+   },
+   {
+    "module": "m2",
+    "date": "2026-12-26",
+    "time": "12:45",
+    "speaker": "maytak",
+    "title": "Корпоративная онтология. Как связать данные, роли и решения",
+    "path": "skolkovo/m2/lectures/2026-12-26-1245-maytak.md"
+   }
+  ]
+ }
+}
