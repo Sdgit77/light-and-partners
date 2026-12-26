@@ -1,0 +1,336 @@
+Prefix(:=<https://example.org/studio/lesson#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Ontology(<https://example.org/studio/lesson> <https://example.org/studio/lesson/schema-v2>
+
+Declaration(Class(:Проект))
+Declaration(Class(:Участник))
+Declaration(Class(:Заказчик))
+Declaration(Class(:ДизайнБюро))
+Declaration(Class(:Специалист))
+Declaration(Class(:Обмерщик))
+Declaration(Class(:Архитектор))
+Declaration(Class(:Этап))
+Declaration(Class(:Обмеры))
+Declaration(Class(:Проверка))
+Declaration(Class(:Доработка))
+Declaration(Class(:Передача))
+Declaration(Class(:Результат))
+Declaration(Class(:ОбмерныйПлан))
+Declaration(Class(:СхемаВысот))
+Declaration(Class(:Документ))
+Declaration(Class(:Договор))
+Declaration(Class(:ДоговорСЗаказчиком))
+Declaration(Class(:ДоговорСИсполнителем))
+Declaration(Class(:Приложение))
+Declaration(Class(:ДокументПоДоговору))
+Declaration(Class(:Акт))
+Declaration(Class(:Счёт))
+Declaration(Class(:ПлатёжноеПоручение))
+Declaration(Class(:Заявка))
+Declaration(Class(:УсловиеВыезда))
+Declaration(Class(:Помещение))
+Declaration(Class(:Корпус))
+Declaration(Class(:ВерсияЧертежа))
+Declaration(Class(:Замечание))
+Declaration(Class(:БанковскаяОперация))
+
+SubClassOf(:Заказчик :Участник)
+SubClassOf(:ДизайнБюро :Участник)
+SubClassOf(:Специалист :Участник)
+SubClassOf(:Обмерщик :Специалист)
+SubClassOf(:Архитектор :Специалист)
+SubClassOf(:Обмеры :Этап)
+SubClassOf(:Проверка :Этап)
+SubClassOf(:Доработка :Этап)
+SubClassOf(:Передача :Этап)
+SubClassOf(:ОбмерныйПлан :Результат)
+SubClassOf(:СхемаВысот :Результат)
+SubClassOf(:Договор :Документ)
+SubClassOf(:Приложение :Документ)
+SubClassOf(:ДокументПоДоговору :Документ)
+SubClassOf(:ДоговорСЗаказчиком :Договор)
+SubClassOf(:ДоговорСИсполнителем :Договор)
+SubClassOf(:Акт :ДокументПоДоговору)
+SubClassOf(:Счёт :ДокументПоДоговору)
+SubClassOf(:ПлатёжноеПоручение :ДокументПоДоговору)
+DisjointClasses(:Проект :Участник :Этап :Результат :Документ :Заявка :УсловиеВыезда :Помещение :Корпус :ВерсияЧертежа :Замечание :БанковскаяОперация)
+DisjointClasses(:Обмеры :Проверка :Доработка :Передача)
+DisjointClasses(:ОбмерныйПлан :СхемаВысот)
+DisjointClasses(:Договор :Приложение :ДокументПоДоговору)
+DisjointClasses(:ДоговорСЗаказчиком :ДоговорСИсполнителем)
+DisjointClasses(:Акт :Счёт :ПлатёжноеПоручение)
+
+
+Declaration(ObjectProperty(:заказывает))
+ObjectPropertyDomain(:заказывает :Заказчик)
+ObjectPropertyRange(:заказывает :Проект)
+
+Declaration(ObjectProperty(:заказчик))
+ObjectPropertyDomain(:заказчик :Проект)
+ObjectPropertyRange(:заказчик :Заказчик)
+
+Declaration(ObjectProperty(:ведётПроект))
+ObjectPropertyDomain(:ведётПроект :ДизайнБюро)
+ObjectPropertyRange(:ведётПроект :Проект)
+
+Declaration(ObjectProperty(:включает))
+ObjectPropertyDomain(:включает :Проект)
+ObjectPropertyRange(:включает :Этап)
+
+Declaration(ObjectProperty(:первыйЭтап))
+ObjectPropertyDomain(:первыйЭтап :Проект)
+ObjectPropertyRange(:первыйЭтап :Обмеры)
+
+Declaration(ObjectProperty(:последнийЭтап))
+ObjectPropertyDomain(:последнийЭтап :Проект)
+ObjectPropertyRange(:последнийЭтап :Передача)
+
+Declaration(ObjectProperty(:исполнитель))
+ObjectPropertyDomain(:исполнитель :Этап)
+ObjectPropertyRange(:исполнитель :Специалист)
+
+Declaration(ObjectProperty(:выполняет))
+ObjectPropertyDomain(:выполняет :Специалист)
+ObjectPropertyRange(:выполняет :Этап)
+
+Declaration(ObjectProperty(:материал))
+ObjectPropertyDomain(:материал :Этап)
+ObjectPropertyRange(:материал :Результат)
+
+
+Declaration(ObjectProperty(:готовит))
+ObjectPropertyDomain(:готовит :Обмерщик)
+ObjectPropertyRange(:готовит :Результат)
+
+Declaration(ObjectProperty(:проверяет))
+ObjectPropertyDomain(:проверяет :Архитектор)
+ObjectPropertyRange(:проверяет :Результат)
+
+Declaration(ObjectProperty(:передаётЧертежи))
+ObjectPropertyDomain(:передаётЧертежи :Архитектор)
+ObjectPropertyRange(:передаётЧертежи :Заказчик)
+
+Declaration(ObjectProperty(:получатель))
+ObjectPropertyDomain(:получатель :Передача)
+ObjectPropertyRange(:получатель :Заказчик)
+
+Declaration(ObjectProperty(:далее))
+ObjectPropertyDomain(:далее ObjectUnionOf(:Обмеры :Доработка))
+ObjectPropertyRange(:далее :Проверка)
+
+Declaration(ObjectProperty(:приЗамечаниях))
+ObjectPropertyDomain(:приЗамечаниях :Проверка)
+ObjectPropertyRange(:приЗамечаниях :Доработка)
+
+Declaration(ObjectProperty(:безЗамечаний))
+ObjectPropertyDomain(:безЗамечаний :Проверка)
+ObjectPropertyRange(:безЗамечаний :Передача)
+
+
+Declaration(ObjectProperty(:основаниеПроекта))
+ObjectPropertyDomain(:основаниеПроекта :Проект)
+ObjectPropertyRange(:основаниеПроекта :ДоговорСЗаказчиком)
+
+Declaration(ObjectProperty(:заказчикДоговора))
+ObjectPropertyDomain(:заказчикДоговора :ДоговорСЗаказчиком)
+ObjectPropertyRange(:заказчикДоговора :Заказчик)
+
+Declaration(ObjectProperty(:сторонаБюро))
+ObjectPropertyDomain(:сторонаБюро :Договор)
+ObjectPropertyRange(:сторонаБюро :ДизайнБюро)
+
+Declaration(ObjectProperty(:подрядчик))
+ObjectPropertyDomain(:подрядчик :ДоговорСИсполнителем)
+ObjectPropertyRange(:подрядчик :Специалист)
+
+Declaration(ObjectProperty(:субподрядПоПроекту))
+ObjectPropertyDomain(:субподрядПоПроекту :ДоговорСИсполнителем)
+ObjectPropertyRange(:субподрядПоПроекту :Проект)
+
+Declaration(ObjectProperty(:поручаетЭтап))
+ObjectPropertyDomain(:поручаетЭтап :ДоговорСИсполнителем)
+ObjectPropertyRange(:поручаетЭтап :Этап)
+
+Declaration(ObjectProperty(:приложениеК))
+ObjectPropertyDomain(:приложениеК :Приложение)
+ObjectPropertyRange(:приложениеК :ДоговорСЗаказчиком)
+
+
+Declaration(ObjectProperty(:задаётУсловие))
+ObjectPropertyDomain(:задаётУсловие :Приложение)
+ObjectPropertyRange(:задаётУсловие :УсловиеВыезда)
+
+Declaration(ObjectProperty(:дляПомещения))
+ObjectPropertyDomain(:дляПомещения :УсловиеВыезда)
+ObjectPropertyRange(:дляПомещения :Помещение)
+
+Declaration(ObjectProperty(:расположеноВ))
+ObjectPropertyDomain(:расположеноВ :Помещение)
+ObjectPropertyRange(:расположеноВ :Корпус)
+
+Declaration(ObjectProperty(:помещениеПроекта))
+ObjectPropertyDomain(:помещениеПроекта :Проект)
+ObjectPropertyRange(:помещениеПроекта :Помещение)
+
+Declaration(ObjectProperty(:заявкаНаОбмеры))
+ObjectPropertyDomain(:заявкаНаОбмеры :Заявка)
+ObjectPropertyRange(:заявкаНаОбмеры :Обмеры)
+
+Declaration(ObjectProperty(:запрашиваетПомещение))
+ObjectPropertyDomain(:запрашиваетПомещение :Заявка)
+ObjectPropertyRange(:запрашиваетПомещение :Помещение)
+
+Declaration(ObjectProperty(:сверяетсяС))
+ObjectPropertyDomain(:сверяетсяС :Заявка)
+ObjectPropertyRange(:сверяетсяС :УсловиеВыезда)
+
+Declaration(ObjectProperty(:заявитель))
+ObjectPropertyDomain(:заявитель :Заявка)
+ObjectPropertyRange(:заявитель :Обмерщик)
+
+
+Declaration(ObjectProperty(:относитсяКЧертежу))
+ObjectPropertyDomain(:относитсяКЧертежу :ВерсияЧертежа)
+ObjectPropertyRange(:относитсяКЧертежу :Результат)
+
+Declaration(ObjectProperty(:заменяетВерсию))
+ObjectPropertyDomain(:заменяетВерсию :ВерсияЧертежа)
+ObjectPropertyRange(:заменяетВерсию :ВерсияЧертежа)
+
+Declaration(ObjectProperty(:проверяемаяВерсия))
+ObjectPropertyDomain(:проверяемаяВерсия :Проверка)
+ObjectPropertyRange(:проверяемаяВерсия :ВерсияЧертежа)
+
+Declaration(ObjectProperty(:касаетсяВерсии))
+ObjectPropertyDomain(:касаетсяВерсии :Замечание)
+ObjectPropertyRange(:касаетсяВерсии :ВерсияЧертежа)
+
+Declaration(ObjectProperty(:устраняетЗамечание))
+ObjectPropertyDomain(:устраняетЗамечание :Доработка)
+ObjectPropertyRange(:устраняетЗамечание :Замечание)
+
+Declaration(ObjectProperty(:результатДоработки))
+ObjectPropertyDomain(:результатДоработки :Доработка)
+ObjectPropertyRange(:результатДоработки :ВерсияЧертежа)
+
+Declaration(ObjectProperty(:передаваемаяВерсия))
+ObjectPropertyDomain(:передаваемаяВерсия :Передача)
+ObjectPropertyRange(:передаваемаяВерсия :ВерсияЧертежа)
+
+Declaration(ObjectProperty(:одобряетВерсию))
+ObjectPropertyDomain(:одобряетВерсию :Проверка)
+ObjectPropertyRange(:одобряетВерсию :ВерсияЧертежа)
+
+
+Declaration(ObjectProperty(:оформленПоДоговору))
+ObjectPropertyDomain(:оформленПоДоговору :ДокументПоДоговору)
+ObjectPropertyRange(:оформленПоДоговору :Договор)
+
+Declaration(ObjectProperty(:подписанСтороной))
+ObjectPropertyDomain(:подписанСтороной :Документ)
+ObjectPropertyRange(:подписанСтороной :Участник)
+
+Declaration(ObjectProperty(:подтверждаетПередачу))
+ObjectPropertyDomain(:подтверждаетПередачу :Акт)
+ObjectPropertyRange(:подтверждаетПередачу :Передача)
+
+Declaration(ObjectProperty(:основаниеПоручения))
+ObjectPropertyDomain(:основаниеПоручения :ПлатёжноеПоручение)
+ObjectPropertyRange(:основаниеПоручения :Счёт)
+
+Declaration(ObjectProperty(:исполненоОперацией))
+ObjectPropertyDomain(:исполненоОперацией :ПлатёжноеПоручение)
+ObjectPropertyRange(:исполненоОперацией :БанковскаяОперация)
+
+Declaration(ObjectProperty(:зачтенаПоДоговору))
+ObjectPropertyDomain(:зачтенаПоДоговору :БанковскаяОперация)
+ObjectPropertyRange(:зачтенаПоДоговору :Договор)
+
+
+Declaration(DataProperty(:название))
+DataPropertyDomain(:название ObjectUnionOf(:Проект :Участник :Результат))
+DataPropertyRange(:название xsd:string)
+
+Declaration(DataProperty(:суммаРуб))
+DataPropertyDomain(:суммаРуб ObjectUnionOf(:Проект :Договор :ДокументПоДоговору :БанковскаяОперация))
+DataPropertyRange(:суммаРуб xsd:decimal)
+
+Declaration(DataProperty(:номерДокумента))
+DataPropertyDomain(:номерДокумента :Документ)
+DataPropertyRange(:номерДокумента xsd:string)
+
+Declaration(DataProperty(:датаДокумента))
+DataPropertyDomain(:датаДокумента :Документ)
+DataPropertyRange(:датаДокумента xsd:dateTime)
+
+Declaration(DataProperty(:адрес))
+DataPropertyDomain(:адрес :Корпус)
+DataPropertyRange(:адрес xsd:string)
+
+Declaration(DataProperty(:обозначениеПомещения))
+DataPropertyDomain(:обозначениеПомещения :Помещение)
+DataPropertyRange(:обозначениеПомещения xsd:string)
+
+Declaration(DataProperty(:началоДопуска))
+DataPropertyDomain(:началоДопуска :УсловиеВыезда)
+DataPropertyRange(:началоДопуска xsd:dateTime)
+
+Declaration(DataProperty(:окончаниеДопуска))
+DataPropertyDomain(:окончаниеДопуска :УсловиеВыезда)
+DataPropertyRange(:окончаниеДопуска xsd:dateTime)
+
+Declaration(DataProperty(:запрошеноС))
+DataPropertyDomain(:запрошеноС :Заявка)
+DataPropertyRange(:запрошеноС xsd:dateTime)
+
+Declaration(DataProperty(:запрошеноПо))
+DataPropertyDomain(:запрошеноПо :Заявка)
+DataPropertyRange(:запрошеноПо xsd:dateTime)
+
+Declaration(DataProperty(:номерВерсии))
+DataPropertyDomain(:номерВерсии :ВерсияЧертежа)
+DataPropertyRange(:номерВерсии xsd:positiveInteger)
+
+Declaration(DataProperty(:текстЗамечания))
+DataPropertyDomain(:текстЗамечания :Замечание)
+DataPropertyRange(:текстЗамечания xsd:string)
+
+Declaration(DataProperty(:статусПоручения))
+DataPropertyDomain(:статусПоручения :ПлатёжноеПоручение)
+DataPropertyRange(:статусПоручения xsd:string)
+
+Declaration(DataProperty(:датаОперации))
+DataPropertyDomain(:датаОперации :БанковскаяОперация)
+DataPropertyRange(:датаОперации xsd:dateTime)
+
+Declaration(DataProperty(:номерОперации))
+DataPropertyDomain(:номерОперации :БанковскаяОперация)
+DataPropertyRange(:номерОперации xsd:string)
+
+InverseObjectProperties(:заказывает :заказчик)
+InverseObjectProperties(:исполнитель :выполняет)
+SubObjectPropertyOf(:первыйЭтап :включает)
+SubObjectPropertyOf(:последнийЭтап :включает)
+SubObjectPropertyOf(:одобряетВерсию :проверяемаяВерсия)
+SubObjectPropertyOf(ObjectPropertyChain(:основаниеПроекта :заказчикДоговора) :заказчик)
+SubObjectPropertyOf(ObjectPropertyChain(:выполняет :получатель) :передаётЧертежи)
+
+AsymmetricObjectProperty(:заменяетВерсию)
+IrreflexiveObjectProperty(:заменяетВерсию)
+SubClassOf(:Этап ObjectExactCardinality(1 :исполнитель :Специалист))
+SubClassOf(:ВерсияЧертежа ObjectExactCardinality(1 :относитсяКЧертежу :Результат))
+SubClassOf(:УсловиеВыезда ObjectExactCardinality(1 :дляПомещения :Помещение))
+SubClassOf(:Заявка ObjectExactCardinality(1 :запрашиваетПомещение :Помещение))
+SubClassOf(:Помещение ObjectExactCardinality(1 :расположеноВ :Корпус))
+SubClassOf(:Проект ObjectSomeValuesFrom(:первыйЭтап :Обмеры))
+SubClassOf(:Проект ObjectSomeValuesFrom(:последнийЭтап :Передача))
+SubClassOf(:Обмеры ObjectSomeValuesFrom(:исполнитель :Обмерщик))
+SubClassOf(:Доработка ObjectSomeValuesFrom(:исполнитель :Обмерщик))
+SubClassOf(:Проверка ObjectSomeValuesFrom(:исполнитель :Архитектор))
+SubClassOf(:Передача ObjectSomeValuesFrom(:исполнитель :Архитектор))
+SubClassOf(:Обмеры ObjectSomeValuesFrom(:материал :ОбмерныйПлан))
+SubClassOf(:Обмеры ObjectSomeValuesFrom(:материал :СхемаВысот))
+SubClassOf(:Обмеры ObjectSomeValuesFrom(:далее :Проверка))
+SubClassOf(:Доработка ObjectSomeValuesFrom(:далее :Проверка))
+SubClassOf(:Передача ObjectSomeValuesFrom(:получатель :Заказчик))
+)
