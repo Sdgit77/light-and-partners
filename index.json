@@ -4,24 +4,26 @@
  "site": "https://sdgit77.github.io/light-and-partners/",
  "company": {
   "name": "Light & Partners",
-  "profile": "проектно-инженерная компания в области строительства",
+  "profile": "проектно-инженерная компания в строительстве",
   "website": "https://lightpartners.ru"
  },
  "generated": "2026-12-26",
  "stats": {
-  "files": 1223,
-  "dirs": 58,
-  "total_kb": 107684,
+  "files": 1236,
+  "dirs": 63,
+  "total_kb": 111082,
   "by_ext": {
-   "md": 1189,
+   "toml": 3,
+   "md": 1194,
+   "html": 3,
+   "json": 5,
+   "cjs": 3,
+   "js": 1,
+   "py": 1,
+   "css": 1,
    "pdf": 21,
-   "html": 4,
-   "svg": 2,
    "zip": 2,
-   "pptx": 2,
-   "owl": 1,
-   "docx": 1,
-   "xlsx": 1
+   "pptx": 2
   }
  },
  "agents": [
@@ -30,64 +32,69 @@
    "name": "Агент 1 — «Онтология»",
    "card": "agent-1-ontologiya.md",
    "zone": [
-    "model.owl",
-    "ontologiya-graf.html",
-    "ontologiya-graf.svg"
+    "skolkovo/knowledge/curated/02-ontology.json",
+    "skolkovo/m2/"
    ],
    "questions": [
-    "кто исполнитель этапа",
-    "что ведёт к передаче",
-    "какие ограничения у класса",
-    "что выводится из цепочек свойств"
-   ]
+    "Как связать документы и события?",
+    "Какие ограничения действуют в модели?",
+    "Как описать переход между состояниями?"
+   ],
+   "profile": ".codex/agents/sk_ontology.toml",
+   "codex": "sk_ontology",
+   "part": 2,
+   "search": "https://sdgit77.github.io/light-and-partners/skolkovo/knowledge/#p=2&k=0"
   },
   {
    "id": "biznes",
    "name": "Агент 2 — «Бизнес»",
    "card": "agent-2-biznes.md",
    "zone": [
+    "skolkovo/knowledge/curated/01-strategy.json",
     "index.html",
-    "shema-raboty-kompanii.svg",
-    "unit-ekonomika-proekta.xlsx",
-    "pamyatka-obmershchika.docx",
-    "biznes-light-and-partners.html",
-    "biznes-po-kursu.html",
     "README.md",
-    "INDEX.md"
+    "INDEX.md",
+    "skolkovo/m1/"
    ],
    "questions": [
-    "чем занимается компания",
-    "как идёт заказ",
-    "что получает заказчик",
-    "сколько стоит проект",
-    "как проходит оплата"
-   ]
+    "Чем занимается компания?",
+    "Как оценить эффект от внедрения ИИ?",
+    "Какие данные нужны для расчёта сроков?"
+   ],
+   "profile": ".codex/agents/sk_strategy.toml",
+   "codex": "sk_strategy",
+   "part": 1,
+   "search": "https://sdgit77.github.io/light-and-partners/skolkovo/knowledge/#p=1&k=0"
   },
   {
    "id": "znaniya",
    "name": "Агент 3 — «Машина знаний»",
    "card": "agent-3-znaniya.md",
    "zone": [
+    "skolkovo/knowledge/curated/03-practice.json",
     "skolkovo/"
    ],
    "questions": [
-    "что сказал спикер на занятии",
-    "где найти слайд или кадр",
-    "что означает термин курса",
-    "что такое модульная архитектура и машина знаний"
-   ]
+    "Где найти слайд, реплику или кадр?",
+    "Как проверить комплектность документации?",
+    "Как отслеживать замечания экспертизы?"
+   ],
+   "profile": ".codex/agents/sk_practice.toml",
+   "codex": "sk_practice",
+   "part": 3,
+   "search": "https://sdgit77.github.io/light-and-partners/skolkovo/knowledge/#p=3&k=0"
   }
  ],
  "root_files": [
   {
    "path": "README.md",
-   "size": null,
+   "size": 3541,
    "agent": "biznes",
    "title": "вход в репозиторий"
   },
   {
    "path": "INDEX.md",
-   "size": null,
+   "size": 10733,
    "agent": "biznes",
    "title": "общий индекс репозитория и три агента"
   },
@@ -99,87 +106,29 @@
   },
   {
    "path": "agent-1-ontologiya.md",
-   "size": null,
+   "size": 2376,
    "agent": "ontologiya",
    "title": "карточка агента «Онтология»"
   },
   {
    "path": "agent-2-biznes.md",
-   "size": null,
+   "size": 2449,
    "agent": "biznes",
    "title": "карточка агента «Бизнес»"
   },
   {
    "path": "agent-3-znaniya.md",
-   "size": null,
+   "size": 13102,
    "agent": "znaniya",
    "title": "карточка агента «Машина знаний»"
   },
   {
    "path": "index.html",
-   "size": 34864,
+   "size": 23580,
    "agent": "biznes",
-   "title": "сайт-презентация: чем занимается бюро, как идёт заказ, что получает заказчик"
-  },
-  {
-   "path": "shema-raboty-kompanii.svg",
-   "size": 11574,
-   "agent": "biznes",
-   "title": "схема работы компании"
-  },
-  {
-   "path": "unit-ekonomika-proekta.xlsx",
-   "size": 17357,
-   "agent": "biznes",
-   "title": "юнит-экономика: 5 листов, 91 формула"
-  },
-  {
-   "path": "pamyatka-obmershchika.docx",
-   "size": 11812,
-   "agent": "biznes",
-   "title": "памятка обмерщика"
-  },
-  {
-   "path": "biznes-light-and-partners.html",
-   "size": 30360,
-   "agent": "biznes",
-   "title": "бизнес целиком: бизнес-модель, процесс, экономика, правила онтологии, границы"
-  },
-  {
-   "path": "biznes-po-kursu.html",
-   "size": 41004,
-   "agent": "biznes",
-   "title": "бизнес по материалам курса «Директор по ИИ»"
-  },
-  {
-   "path": "model.owl",
-   "size": 17382,
-   "agent": "ontologiya",
-   "title": "онтология процесса, OWL"
-  },
-  {
-   "path": "ontologiya-graf.html",
-   "size": 97207,
-   "agent": "ontologiya",
-   "title": "интерактивный граф онтологии"
-  },
-  {
-   "path": "ontologiya-graf.svg",
-   "size": 65431,
-   "agent": "ontologiya",
-   "title": "статичный граф онтологии"
+   "title": "профиль компании, проектные задачи и поиск"
   }
  ],
- "ontology": {
-  "file": "model.owl",
-  "classes": 31,
-  "subclass_of": 19,
-  "object_properties": 45,
-  "object_edges": 46,
-  "data_properties": 15,
-  "data_links": 20,
-  "inverse_pairs": 2
- },
  "skolkovo": {
   "files": 1213,
   "kb": 107360,
@@ -556,5 +505,19 @@
     "path": "skolkovo/m2/lectures/2026-12-26-1245-maytak.md"
    }
   ]
+ },
+ "knowledge": {
+  "url": "https://sdgit77.github.io/light-and-partners/skolkovo/knowledge/",
+  "path": "skolkovo/knowledge/index.html",
+  "guide": "skolkovo/knowledge/README.md",
+  "records": 4578,
+  "answers": 102,
+  "sessions": 34,
+  "fragments": 3033,
+  "slides": 844,
+  "frames": 289,
+  "terms": 248,
+  "references": 28,
+  "company_examples": 6
  }
 }

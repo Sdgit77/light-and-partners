@@ -3,545 +3,401 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Light &amp; Partners — обмеры помещения, проверка чертежей, передача заказчику</title>
-<meta name="description" content="Light &amp; Partners: обмеры помещения, обмерный план и схема высот, проверка архитектором, доработка по замечаниям и передача чертежей заказчику по акту.">
+<meta name="description" content="Light &amp; Partners — проектно-инженерная компания в строительстве. База знаний и примеры применения ИИ в инженерных проектах.">
+<title>Light &amp; Partners — проектно-инженерная компания в строительстве</title>
 <style>
-  :root{
-    --paper:#F2F3EE;
-    --paper-2:#E7EAE4;
-    --card:#FCFCF8;
-    --ink:#14212B;
-    --soft:#46545F;
-    --line:#C3C7BE;
-    --red:#B4361F;
-    --blue:#1F5A80;
-    --green:#1D6647;
-    --ochre:#97520F;
-    --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
-    --serif:Georgia,"Times New Roman",serif;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62}
-  ::selection{background:var(--ink);color:var(--paper)}
-  a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
-  a:hover{color:var(--red)}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-  .sans{font-family:var(--sans)}
-
-  header.top{border-bottom:1px solid var(--ink)}
-  header.top .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:16px;flex-wrap:wrap}
-  .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
-  .brand b{font:700 24px/1 var(--sans);letter-spacing:-.01em}
-  .brand span{font:400 13px/1 var(--sans);color:var(--soft)}
-  nav.menu{display:flex;gap:20px;flex-wrap:wrap;font:500 14px/1.4 var(--sans)}
-  nav.menu a{text-decoration:none;color:var(--soft)}
-  nav.menu a:hover{color:var(--ink);text-decoration:underline}
-
-  .hero{padding:72px 0 64px;border-bottom:1px solid var(--ink)}
-  .hero .wrap{display:grid;grid-template-columns:1.35fr .85fr;gap:56px;align-items:start}
-  .kicker{font:600 14px/1.4 var(--sans);color:var(--soft);margin:0 0 22px}
-  h1{font:700 clamp(34px,4.6vw,58px)/1.06 var(--sans);letter-spacing:-.025em;margin:0 0 26px;max-width:15ch}
-  .lead{font-size:20px;margin:0 0 34px;max-width:46ch;color:#22303b}
-  .actions{display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-block;font:600 15px/1 var(--sans);text-decoration:none;padding:15px 22px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
-  .btn:hover{background:var(--ink);color:var(--paper)}
-  .btn.solid{background:var(--ink);color:var(--paper)}
-  .btn.solid:hover{background:var(--red);border-color:var(--red);color:#fff}
-
-  .stamp{border:1.5px solid var(--ink);background:var(--card)}
-  .stamp h2{font:700 13px/1 var(--sans);letter-spacing:.06em;color:var(--soft);margin:0;padding:14px 18px;border-bottom:1px solid var(--ink)}
-  .stamp dl{margin:0}
-  .stamp .row{display:grid;grid-template-columns:118px 1fr;border-bottom:1px solid var(--line)}
-  .stamp .row:last-child{border-bottom:0}
-  .stamp dt{font:600 13px/1.35 var(--sans);color:var(--soft);padding:12px 14px 12px 18px;border-right:1px solid var(--line)}
-  .stamp dd{margin:0;font:400 14.5px/1.4 var(--serif);padding:11px 16px}
-
-  section{padding:76px 0;border-bottom:1px solid var(--ink)}
-  .sec-head{display:flex;align-items:baseline;gap:18px;margin:0 0 34px}
-  .sec-num{font:600 14px/1 var(--sans);color:var(--red);min-width:28px}
-  h2{font:700 clamp(26px,3.2vw,40px)/1.12 var(--sans);letter-spacing:-.02em;margin:0;max-width:28ch}
-  .intro{font-size:20px;max-width:62ch;margin:0 0 42px;color:#22303b}
-
-  .three{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
-  .three article{padding:26px 26px 8px 0;border-right:1px solid var(--line)}
-  .three article:last-child{border-right:0}
-  .three article + article{padding-left:26px}
-  .three h3{font:700 20px/1.25 var(--sans);margin:0 0 12px}
-  .three p{margin:0;color:#2f3d49;font-size:17px}
-  .gets{margin-top:44px;border:1.5px solid var(--ink);background:var(--card);display:grid;grid-template-columns:220px 1fr}
-  .gets .lbl{font:700 15px/1.35 var(--sans);padding:22px;border-right:1px solid var(--ink);background:var(--paper-2)}
-  .gets ul{list-style:none;margin:0;padding:18px 24px;display:flex;gap:36px;flex-wrap:wrap;align-items:center}
-  .gets li{font:600 17px/1.3 var(--sans)}
-  .gets li small{display:block;font:400 13.5px/1.35 var(--serif);color:var(--soft)}
-
-  ol.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-  ol.steps li{display:grid;grid-template-columns:86px 300px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
-  ol.steps .n{font:700 30px/1 var(--sans);color:var(--soft);letter-spacing:-.02em}
-  ol.steps li:nth-child(4) .n{color:var(--blue)}
-  ol.steps li:nth-child(5) .n{color:var(--green)}
-  ol.steps h3{font:700 21px/1.25 var(--sans);margin:2px 0 0}
-  ol.steps p{margin:0;color:#2f3d49;max-width:56ch}
-  .who{display:inline-block;font:600 12.5px/1 var(--sans);padding:5px 9px;border:1px solid var(--line);margin-top:10px;background:var(--card)}
-  .who.obm{color:var(--blue);border-color:var(--blue)}
-  .who.arh{color:var(--green);border-color:var(--green)}
-  .who.zak{color:var(--ochre);border-color:var(--ochre)}
-
-  .scheme figure{margin:0}
-  .scheme .sheet{border:1px solid var(--line);background:#F2F3EE;overflow:hidden}
-  .scheme svg{display:block;width:100%;height:auto}
-  .scheme figcaption{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 14px/1.5 var(--sans);color:var(--soft);padding-top:14px}
-
-  .roles{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-  .role{border-top:3px solid var(--ink);padding-top:18px}
-  .role.zak{border-color:var(--ochre)}
-  .role.obm{border-color:var(--blue)}
-  .role.arh{border-color:var(--green)}
-  .role h3{font:700 20px/1.2 var(--sans);margin:0 0 4px}
-  .role .sub{font:600 12.5px/1.3 var(--sans);color:var(--soft);margin:0 0 12px}
-  .role p{margin:0;font-size:16.5px;color:#2f3d49}
-
-  .flow{display:flex;flex-wrap:wrap;margin:0 0 40px;border:1.5px solid var(--ink);background:var(--card)}
-  .flow .step{flex:1 1 170px;padding:16px 18px;border-right:1px solid var(--line)}
-  .flow .step:last-child{border-right:0;background:var(--paper-2)}
-  .flow b{display:block;font:700 15.5px/1.3 var(--sans)}
-  .flow span{display:block;font-size:13.5px;color:var(--soft);line-height:1.4;margin-top:4px}
-  .docs{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
-  .docs .doc{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .docs .doc .mk{font:700 13px/1.7 var(--sans);color:var(--soft)}
-  .docs .doc b{font:700 16.5px/1.3 var(--sans);display:block;margin-bottom:3px}
-  .docs .doc p{margin:0;font-size:15.5px;color:#2f3d49}
-
-  .start{border-bottom:0}
-  .start-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
-  .start .big{font:700 clamp(24px,2.8vw,34px)/1.2 var(--sans);letter-spacing:-.015em;margin:0 0 18px;max-width:24ch}
-  .start p{margin:0 0 12px}
-  .start ol{margin:0;padding-left:22px}
-  .start li{margin-bottom:8px}
-  footer{border-top:1px solid var(--ink);padding:26px 0 40px;font:400 13px/1.5 var(--sans);color:var(--soft)}
-  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-
-  @media (max-width:920px){
-    .hero .wrap{grid-template-columns:1fr;gap:40px}
-    .three{grid-template-columns:1fr}
-    .three article{border-right:0;border-bottom:1px solid var(--line);padding:24px 0 22px}
-    .three article + article{padding-left:0}
-    .roles{grid-template-columns:1fr 1fr}
-    .docs{grid-template-columns:1fr}
-    .start-grid{grid-template-columns:1fr}
-    ol.steps li{grid-template-columns:56px 1fr;gap:8px 18px}
-    ol.steps li p{grid-column:2}
-    .gets{grid-template-columns:1fr}
-    .gets .lbl{border-right:0;border-bottom:1px solid var(--ink)}
-  }
-  @media (max-width:560px){
-    .roles{grid-template-columns:1fr}
-    body{font-size:17px}
-  }
-  @media print{
-    nav.menu,.actions{display:none}
-    section{padding:28px 0}
-  }
+*{box-sizing:border-box}
+:root{--ink:#173630;--deep:#103431;--line:#d3dfd9;--accent:#ff8754}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f7f8f5;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{width:min(1280px,90%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #ed744a;outline-offset:4px}
+nav,.brand,header .wrap,footer .wrap,.btn,.intro,.case span{display:flex;align-items:center}
+header .wrap,footer .wrap,.intro{justify-content:space-between}
+header .wrap{height:80px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.9px;gap:9px}
+nav{gap:34px;font-weight:500;font-size:15px}
+nav a:hover,footer a:hover{color:#b8461f;text-decoration:underline;text-underline-offset:5px}
+.hero{background:radial-gradient(ellipse 55% 112% at 69% 85%,#1b5347,transparent),var(--deep);color:#fff;overflow:hidden}
+.hero .wrap{position:relative;display:flex;align-items:center;min-height:clamp(405px,35.7vw,540px)}
+.identity{position:relative;z-index:2;padding:50px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(48px,5.65vw,83px);font-weight:550;line-height:1.05;letter-spacing:-.06em}
+h1 em{margin:0 .04em;font-family:Georgia,serif;font-weight:400;font-size:.94em;color:var(--accent)}
+.identity p{font-size:clamp(23px,2.15vw,32px);line-height:1.25;letter-spacing:-.028em;margin:21px 0 36px;color:#e3f3eb;max-width:19em;text-wrap:balance}
+.btn{width:fit-content;background:#f6f9f2;border-radius:8px;color:var(--ink);gap:28px;padding:16px 21px;font-weight:600;line-height:1.2}
+.btn:hover{background:#d9f4df}
+.drawing{position:absolute;right:-1.5%;width:51.5%;top:53%;transform:translateY(-50%);font-family:monospace}
+.hero .wrap:before{content:"";position:absolute;inset:0 -18% 0 38%;background-image:radial-gradient(#95bea755 .85px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent,#121 35%,#121 80%,transparent)}
+#projects{padding:55px 0 66px}
+.intro{gap:30px;margin-bottom:31px}
+.intro h2{font-size:clamp(32px,3.25vw,48px);line-height:1.12;letter-spacing:-.05em;font-weight:550}
+.intro p{max-width:465px;line-height:1.52;color:#51635e;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.case{display:block;padding:24px 26px 28px;border:1px solid var(--line);border-radius:14px;background:white}
+.case span{gap:11px;font-size:14px;font-weight:500;color:#437064}
+.case b{font:13px ui-monospace,monospace;color:#b94b22}
+.case i{margin-left:auto;font:23px/1 Arial;color:#598673}
+.case h3{margin:26px 0 0;font-size:clamp(19px,1.6vw,24px);line-height:1.26;letter-spacing:-.03em;font-weight:550;text-wrap:pretty}
+.case:hover,.case:focus-visible{border-color:#57957c;background:#eef6f1}
+.case:hover i{color:#cc4b21}
+footer{border-top:1px solid var(--line);font-size:14px;color:#53675f}
+footer .wrap{gap:15px;padding:25px 0 34px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.intro p{max-width:47%}.identity p{font-size:21px}.drawing{width:58%;right:-6%}nav{gap:20px}h1{font-size:5.65vw}.hero .wrap{min-height:345px}.identity{padding:39px 0}.case{padding:20px}}
+@media(max-width:740px){header .wrap{height:66px}.brand{font-size:17px;gap:5px}.brand svg{width:27px}nav{font-size:14px}nav a:first-child{display:none}.hero .wrap{display:block}.identity{padding:38px 0 0}.identity p{margin:14px 0 24px;max-width:95%;text-wrap:wrap;font-size:clamp(18px,4.8vw,24px)}h1{font-size:clamp(32px,10.7vw,64px)}.btn{padding:14px 16px;gap:17px;font-size:15px}.drawing{display:block;position:relative;right:auto;top:auto;width:min(115%,490px);margin:22px auto 10px;left:50%;transform:translateX(-50%)}.hero .wrap:before{inset:25% -10% 0;mask-image:linear-gradient(transparent,#111)}.intro,footer .wrap{align-items:start;flex-direction:column;gap:12px}.intro p{max-width:none;font-size:15px}.intro{margin-bottom:20px}#projects{padding:32px 0}.grid{grid-template-columns:1fr;gap:11px}.case h3{margin-top:16px}.case{padding:19px}.case span{font-size:13px}footer .wrap{gap:8px}}
+@media(max-width:370px){nav{font-size:12px}.brand{font-size:15px}nav svg{display:none}}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top"><b>Light &amp; Partners</b><span>обмеры · проверка чертежей · передача заказчику</span></a>
-    <nav class="menu" aria-label="Разделы страницы">
-      <a href="#about">Чем занимаемся</a>
-      <a href="#process">Как идёт заказ</a>
-      <a href="#scheme">Схема работы</a>
-      <a href="#roles">Участники</a>
-      <a href="#docs">Документы и оплата</a>
-      <a href="#start">С чего начать</a>
-    </nav>
-  </div>
-</header>
-
-<div id="top" class="hero">
-  <div class="wrap">
-    <div>
-      <p class="kicker">Light &amp; Partners · обмеры помещения и чертежи</p>
-      <h1>Чертежи помещения, проверенные архитектором и переданные заказчику</h1>
-      <p class="lead">Бюро выполняет обмеры, готовит обмерный план и схему высот. Архитектор проверяет каждую версию чертежа: если есть замечания — обмерщик дорабатывает, если замечаний нет — чертежи передаются заказчику по акту.</p>
-      <div class="actions">
-        <a class="btn solid" href="#process">Как идёт заказ</a>
-        <a class="btn" href="#scheme">Смотреть схему работы</a>
-      </div>
+<header><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><path d="M2 5h9v23h13v8H2zM15 5h22v23h-9V13H15z" fill="currentColor"/><circle cx="19.5" cy="20.5" r="4.5" fill="#e8663d"/></svg>Light &amp; Partners</a>
+  <nav><a href="#projects">Проектные задачи</a><a href="skolkovo/knowledge/index.html">База знаний ↗</a></nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <div class="identity"><h1>Light <em>&amp;</em> Partners</h1>
+      <p>Проектно-инженерная компания<br>в строительстве</p>
+      <a class="btn" href="skolkovo/knowledge/index.html">Открыть базу знаний <svg width="20" height="18" aria-hidden="true" viewBox="0 0 20 18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M0 9H18M11 2L18 9 11 16"/></svg></a>
     </div>
-    <aside class="stamp" aria-label="Паспорт заказа">
-      <h2>Паспорт заказа</h2>
-      <dl>
-        <div class="row"><dt>Заказчик</dt><dd>заказывает проект, подписывает договор</dd></div>
-        <div class="row"><dt>Бюро</dt><dd>ведёт проект, сторона договора</dd></div>
-        <div class="row"><dt>Первый этап</dt><dd>обмеры — выполняет обмерщик</dd></div>
-        <div class="row"><dt>Результат</dt><dd>обмерный план, схема высот</dd></div>
-        <div class="row"><dt>Проверка</dt><dd>архитектор проверяет версию чертежа</dd></div>
-        <div class="row"><dt>Передача</dt><dd>заказчику, подтверждается актом</dd></div>
-      </dl>
-    </aside>
-  </div>
-</div>
-
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-num">1</span><h2>Чем занимается бюро</h2></div>
-    <p class="intro">Light &amp; Partners ведёт проект от заявки на обмеры до передачи готовых чертежей. В проекте участвуют заказчик, дизайн-бюро и два специалиста — обмерщик и архитектор.</p>
-    <div class="three">
-      <article>
-        <h3>Обмеры</h3>
-        <p>Обмерщик выезжает на помещение и снимает размеры. Выезд сверяется с условием допуска из приложения к договору: помещение, корпус и период доступа.</p>
-      </article>
-      <article>
-        <h3>Чертежи</h3>
-        <p>По итогам обмеров появляется версия чертежа: обмерный план и схема высот. Результаты готовит обмерщик, у каждого результата — своя версия чертежа.</p>
-      </article>
-      <article>
-        <h3>Проверка и передача</h3>
-        <p>Архитектор проверяет версию. Есть замечания — обмерщик дорабатывает и выпускает новую версию. Замечаний нет — архитектор передаёт чертежи заказчику.</p>
-      </article>
-    </div>
-    <div class="gets">
-      <div class="lbl">Что получает заказчик</div>
-      <ul>
-        <li>Обмерный план<small>результат этапа обмеров</small></li>
-        <li>Схема высот<small>результат этапа обмеров</small></li>
-        <li>Чертежи по акту<small>после проверки и передачи</small></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-num">2</span><h2>Как идёт заказ</h2></div>
-    <p class="intro">Шесть шагов от договора до акта. Если на проверке появляются замечания, заказ возвращается на доработку и снова проверяется — передача возможна только без замечаний.</p>
-    <ol class="steps">
-      <li>
-        <div class="n">01</div>
-        <div><h3>Договор с заказчиком</h3><span class="who zak">заказчик</span></div>
-        <p>Заказчик заказывает проект и подписывает договор. Договор — основание проекта; сторона договора — дизайн-бюро.</p>
-      </li>
-      <li>
-        <div class="n">02</div>
-        <div><h3>Приложение и условие выезда</h3><span class="who">приложение к договору</span></div>
-        <p>Приложение к договору задаёт условие выезда: допуск с временем начала и окончания и помещение, расположенное в корпусе по адресу.</p>
-      </li>
-      <li>
-        <div class="n">03</div>
-        <div><h3>Заявка на обмеры</h3><span class="who obm">обмерщик</span></div>
-        <p>Обмерщик оформляет заявку на помещение с запрошенным периодом. Заявка сверяется с условием выезда.</p>
-      </li>
-      <li>
-        <div class="n">04</div>
-        <div><h3>Обмеры</h3><span class="who obm">обмерщик</span></div>
-        <p>Обмерщик выполняет этап по договору с исполнителем. Материал этапа — обмерный план и схема высот; они фиксируются как версия чертежа.</p>
-      </li>
-      <li>
-        <div class="n">05</div>
-        <div><h3>Проверка</h3><span class="who arh">архитектор</span></div>
-        <p>Архитектор проверяет указанную версию чертежа. При замечаниях обмерщик устраняет их и выпускает новую версию — она заменяет прежнюю и снова идёт на проверку. Без замечаний архитектор одобряет версию.</p>
-      </li>
-      <li>
-        <div class="n">06</div>
-        <div><h3>Передача и акт</h3><span class="who arh">архитектор</span> <span class="who zak">заказчик</span></div>
-        <p>Архитектор передаёт одобренную версию заказчику — получателю передачи. Акт подтверждает передачу. Оплата проходит по счёту и платёжному поручению и зачитывается по договору.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section id="scheme" class="scheme">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-num">3</span><h2>Схема работы компании</h2></div>
-    <p class="intro">Один лист: договор, допуск и заявка; этапы работы; оплата. Сплошная линия — основной ход, пунктир — документы и оплата, красная — возврат на доработку.</p>
-    <figure>
-      <div class="sheet">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" aria-label="Схема работы Light &amp; Partners: договор с заказчиком, приложение, условие выезда, заявка на обмеры, обмеры, проверка, доработка, передача, акт и оплата">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#14212B"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#B4361F"/>
-    </marker>
-    <marker id="arrMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#46545F"/>
-    </marker>
-    <style>
-      text { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; }
-      .box { fill: #FCFCF8; stroke: #14212B; stroke-width: 1.6; }
-      .t { font-size: 16px; font-weight: 600; fill: #14212B; }
-      .d { font-size: 12.5px; fill: #46545F; }
-      .cap { font-size: 12px; font-weight: 600; letter-spacing: 1.2px; fill: #46545F; }
-      .line { stroke: #14212B; stroke-width: 1.8; fill: none; }
-      .dash { stroke: #46545F; stroke-width: 1.6; fill: none; stroke-dasharray: 6 5; }
-      .red { stroke: #B4361F; stroke-width: 1.8; fill: none; }
-      .ann { font-size: 11.5px; fill: #46545F; }
-      .annRed { font-size: 11.5px; fill: #B4361F; }
-      .hair { stroke: #C3C7BE; stroke-width: 1; }
-      .obm { fill: #1F5A80; font-weight: 600; }
-      .arh { fill: #1D6647; font-weight: 600; }
-      .zak { fill: #97520F; font-weight: 600; }
-    </style>
-  </defs>
-
-  <rect x="0" y="0" width="1200" height="900" fill="#F2F3EE"/>
-  <rect x="24" y="24" width="1152" height="852" fill="none" stroke="#14212B" stroke-width="2"/>
-  <rect x="34" y="34" width="1132" height="832" fill="none" stroke="#C3C7BE" stroke-width="1"/>
-
-  <text x="60" y="72" font-size="26" font-weight="700" fill="#14212B">Схема работы компании</text>
-  <text x="60" y="96" font-size="14" fill="#46545F">Light &amp; Partners — обмеры помещения, проверка чертежей архитектором, передача заказчику</text>
-
-  <!-- ===================== 1. ДОГОВОР И ДОСТУП ===================== -->
-  <text x="1140" y="130" text-anchor="end" class="cap">1 · ДОГОВОР, ДОПУСК, ЗАЯВКА</text>
-  <line x1="60" y1="134" x2="1140" y2="134" class="hair"/>
-
-  <!-- Заявка на обмеры -->
-  <rect x="60" y="140" width="220" height="96" class="box"/>
-  <text x="76" y="172" class="t">Заявка на обмеры</text>
-  <text x="76" y="196" class="d">заявитель — <tspan class="obm">обмерщик</tspan></text>
-  <text x="76" y="214" class="d">помещение · период</text>
-
-  <!-- Заявка -> Условие выезда: сверяется с -->
-  <text x="325" y="178" text-anchor="middle" class="ann">сверяется с</text>
-  <line x1="280" y1="192" x2="365" y2="192" class="line" marker-end="url(#arr)"/>
-
-  <!-- Условие выезда -->
-  <rect x="370" y="140" width="250" height="96" class="box"/>
-  <text x="386" y="172" class="t">Условие выезда</text>
-  <text x="386" y="196" class="d">допуск: начало — окончание</text>
-  <text x="386" y="214" class="d">помещение → корпус, адрес</text>
-
-  <!-- Приложение -> Условие выезда: задаёт условие -->
-  <line x1="680" y1="192" x2="625" y2="192" class="line" marker-end="url(#arr)"/>
-
-  <!-- Приложение к договору -->
-  <rect x="680" y="140" width="210" height="96" class="box"/>
-  <text x="696" y="172" class="t">Приложение</text>
-  <text x="696" y="196" class="d">к договору с заказчиком</text>
-  <text x="696" y="214" class="d">задаёт условие выезда</text>
-
-  <!-- Договор -> Приложение -->
-  <line x1="926" y1="192" x2="895" y2="192" class="line" marker-end="url(#arr)"/>
-
-  <!-- Договор с заказчиком -->
-  <rect x="930" y="140" width="210" height="96" class="box"/>
-  <text x="946" y="172" class="t">Договор</text>
-  <text x="946" y="196" class="d">с заказчиком</text>
-  <text x="946" y="214" class="d">основание проекта</text>
-
-  <!-- Заявка -> Обмеры -->
-  <path d="M 170 236 V 322" class="line" marker-end="url(#arr)"/>
-  <text x="180" y="266" class="ann">заявка на обмеры</text>
-
-  <!-- ===================== 2. ЭТАПЫ РАБОТЫ ===================== -->
-  <text x="1140" y="274" text-anchor="end" class="cap">2 · ЭТАПЫ РАБОТЫ</text>
-  <line x1="60" y1="278" x2="1140" y2="278" class="hair"/>
-
-  <!-- Обмеры -->
-  <rect x="60" y="330" width="250" height="118" class="box"/>
-  <text x="76" y="364" class="t">Обмеры</text>
-  <text x="76" y="388" class="d">исполнитель — <tspan class="obm">обмерщик</tspan></text>
-  <text x="76" y="410" class="d">результат: обмерный план,</text>
-  <text x="76" y="426" class="d">схема высот → версия чертежа</text>
-
-  <line x1="310" y1="388" x2="351" y2="388" class="line" marker-end="url(#arr)"/>
-
-  <!-- Проверка -->
-  <rect x="356" y="330" width="220" height="118" class="box"/>
-  <text x="372" y="364" class="t">Проверка</text>
-  <text x="372" y="388" class="d">исполнитель — <tspan class="arh">архитектор</tspan></text>
-  <text x="372" y="410" class="d">проверяемая версия</text>
-  <text x="372" y="426" class="d">чертежа</text>
-
-  <!-- Проверка -> Передача -->
-  <text x="626" y="362" text-anchor="middle" font-size="11" fill="#46545F">без замечаний</text>
-  <text x="626" y="375" text-anchor="middle" font-size="11" fill="#46545F">версия одобрена</text>
-  <line x1="576" y1="392" x2="671" y2="392" class="line" marker-end="url(#arr)"/>
-
-  <!-- Передача -->
-  <rect x="676" y="330" width="230" height="118" class="box"/>
-  <text x="692" y="364" class="t">Передача</text>
-  <text x="692" y="388" class="d">исполнитель — <tspan class="arh">архитектор</tspan></text>
-  <text x="692" y="410" class="d">получатель — <tspan class="zak">заказчик</tspan></text>
-  <text x="692" y="426" class="d">передаваемая версия</text>
-
-  <line x1="906" y1="388" x2="945" y2="388" class="line" marker-end="url(#arr)"/>
-
-  <!-- Акт -->
-  <rect x="950" y="330" width="170" height="118" class="box"/>
-  <text x="966" y="364" class="t">Акт</text>
-  <text x="966" y="390" class="d">подтверждает</text>
-  <text x="966" y="406" class="d">передачу</text>
-
-  <!-- Проверка -> Доработка -->
-  <line x1="466" y1="448" x2="466" y2="535" class="red" marker-end="url(#arrRed)"/>
-  <text x="478" y="484" class="ann">при замечаниях</text>
-  <text x="478" y="499" class="annRed">замечание к версии</text>
-
-  <!-- Доработка -->
-  <rect x="356" y="540" width="220" height="104" class="box"/>
-  <text x="372" y="574" class="t">Доработка</text>
-  <text x="372" y="598" class="d">исполнитель — <tspan class="obm">обмерщик</tspan></text>
-  <text x="372" y="618" class="d">устраняет замечания,</text>
-  <text x="372" y="634" class="d">выпускает новую версию</text>
-
-  <!-- Доработка -> Проверка: новая версия -->
-  <path d="M 356 566 H 330 V 470 H 430 V 453" class="red" marker-end="url(#arrRed)"/>
-  <text x="336" y="463" class="annRed">новая версия</text>
-
-  <!-- Договор с исполнителем (субподряд) -->
-  <rect x="60" y="540" width="250" height="104" class="box"/>
-  <text x="76" y="574" font-size="15" font-weight="600" fill="#14212B">Договор с исполнителем</text>
-  <text x="76" y="598" class="d">подрядчик — специалист</text>
-  <text x="76" y="618" class="d">поручает этап по проекту</text>
-  <text x="76" y="634" class="d">субподряд · сторона — бюро</text>
-
-  <!-- ===================== 3. ОПЛАТА ===================== -->
-  <text x="1140" y="706" text-anchor="end" class="cap">3 · ОПЛАТА</text>
-  <line x1="60" y1="710" x2="1140" y2="710" class="hair"/>
-
-  <!-- Счёт -->
-  <rect x="60" y="718" width="205" height="82" class="box"/>
-  <text x="76" y="748" class="t">Счёт</text>
-  <text x="76" y="770" class="d">оформлен по договору</text>
-  <text x="76" y="786" class="d">основание платежа</text>
-
-  <line x1="265" y1="759" x2="306" y2="759" class="line" marker-end="url(#arr)"/>
-
-  <!-- Платёжное поручение -->
-  <rect x="311" y="718" width="270" height="82" class="box"/>
-  <text x="327" y="748" class="t">Платёжное поручение</text>
-  <text x="327" y="770" class="d">основание — счёт</text>
-  <text x="327" y="786" class="d">статус поручения</text>
-
-  <line x1="581" y1="759" x2="622" y2="759" class="line" marker-end="url(#arr)"/>
-
-  <!-- Банковская операция -->
-  <rect x="627" y="718" width="260" height="82" class="box"/>
-  <text x="643" y="748" class="t">Банковская операция</text>
-  <text x="643" y="770" class="d">дата и номер операции</text>
-  <text x="643" y="786" class="d">исполнение поручения</text>
-
-  <line x1="887" y1="759" x2="928" y2="759" class="line" marker-end="url(#arr)"/>
-
-  <!-- Зачтено по договору -->
-  <rect x="933" y="718" width="207" height="82" class="box"/>
-  <text x="949" y="748" font-size="15" font-weight="600" fill="#14212B">Зачтено по договору</text>
-  <text x="949" y="772" class="d">оплата закрыта</text>
-
-  <!-- оплата зачитывается по договору (пунктир) -->
-  <path d="M 1140 742 H 1152 V 192 H 1145" class="dash" marker-end="url(#arrMuted)"/>
-  <text x="1146" y="470" transform="rotate(-90 1146 470)" text-anchor="middle" class="ann">банковская операция зачитывается по договору</text>
-
-  <!-- легенда -->
-  <line x1="60" y1="824" x2="100" y2="824" class="line" marker-end="url(#arr)"/>
-  <text x="108" y="828" class="ann">основной ход</text>
-  <line x1="230" y1="824" x2="266" y2="824" class="dash" marker-end="url(#arrMuted)"/>
-  <text x="274" y="828" class="ann">документы и оплата</text>
-  <line x1="430" y1="824" x2="466" y2="824" class="red" marker-end="url(#arrRed)"/>
-  <text x="474" y="828" class="ann">возврат на доработку</text>
-
-  <!-- основная надпись -->
-  <rect x="740" y="804" width="426" height="42" fill="#FCFCF8" stroke="#14212B" stroke-width="1.4"/>
-  <text x="756" y="822" font-size="12.5" font-weight="600" fill="#14212B">Light &amp; Partners · Схема работы компании</text>
-  <text x="756" y="838" font-size="11" fill="#46545F">Лист 1 из 1 · составлено по онтологии процесса (Модель.owl)</text>
-</svg>
-
-      </div>
-      <figcaption>
-        <span>Лист 1 из 1 · Light &amp; Partners · составлено по онтологии процесса (Модель.owl)</span>
-        <a href="shema-raboty-kompanii.svg" download>Скачать схему в SVG</a>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="roles">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-num">4</span><h2>Кто участвует в проекте</h2></div>
-    <div class="roles">
-      <div class="role zak">
-        <h3>Заказчик</h3>
-        <p class="sub">участник · заказывает проект</p>
-        <p>Заказчик договора: подписывает договор и приложение, получает переданные чертежи. Передача подтверждается актом.</p>
-      </div>
-      <div class="role">
-        <h3>Дизайн-бюро</h3>
-        <p class="sub">участник · ведёт проект</p>
-        <p>Сторона договоров. Заключает договор с заказчиком и договоры с исполнителями, поручая им этапы проекта.</p>
-      </div>
-      <div class="role obm">
-        <h3>Обмерщик</h3>
-        <p class="sub">специалист · обмеры и доработка</p>
-        <p>Заявитель заявки на обмеры. Готовит обмерный план и схему высот, устраняет замечания и выпускает новую версию чертежа.</p>
-      </div>
-      <div class="role arh">
-        <h3>Архитектор</h3>
-        <p class="sub">специалист · проверка и передача</p>
-        <p>Проверяет версии чертежей, одобряет их без замечаний и передаёт чертежи заказчику.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="docs">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-num">5</span><h2>Документы и оплата</h2></div>
-    <p class="intro">Каждый шаг закреплён документом. Оплата проходит цепочкой от счёта до банковской операции и зачитывается по договору.</p>
-    <div class="flow" aria-label="Цепочка оплаты">
-      <div class="step"><b>Счёт</b><span>оформлен по договору</span></div>
-      <div class="step"><b>Платёжное поручение</b><span>основание — счёт</span></div>
-      <div class="step"><b>Банковская операция</b><span>дата и номер</span></div>
-      <div class="step"><b>Зачтено по договору</b><span>оплата закрыта</span></div>
-    </div>
-    <div class="docs">
-      <div class="doc"><span class="mk">01</span><div><b>Договор с заказчиком</b><p>Основание проекта. Сторона — Light &amp; Partners, вторая сторона — заказчик.</p></div></div>
-      <div class="doc"><span class="mk">02</span><div><b>Приложение к договору</b><p>Приложение к договору с заказчиком; задаёт условие выезда — допуск и помещение в корпусе.</p></div></div>
-      <div class="doc"><span class="mk">03</span><div><b>Заявка на обмеры</b><p>Заявитель — обмерщик. Указывает помещение и запрошенный период; сверяется с условием выезда.</p></div></div>
-      <div class="doc"><span class="mk">04</span><div><b>Договор с исполнителем</b><p>Субподряд: подрядчик — специалист. Поручает этап и относится к проекту.</p></div></div>
-      <div class="doc"><span class="mk">05</span><div><b>Версия чертежа и замечание</b><p>У версии есть номер; новая версия заменяет прежнюю. Замечание относится к проверяемой версии, доработка его устраняет.</p></div></div>
-      <div class="doc"><span class="mk">06</span><div><b>Акт</b><p>Документ по договору, который подтверждает передачу чертежей заказчику.</p></div></div>
-      <div class="doc"><span class="mk">07</span><div><b>Счёт</b><p>Оформлен по договору и служит основанием для платёжного поручения.</p></div></div>
-      <div class="doc"><span class="mk">08</span><div><b>Платёжное поручение и банковская операция</b><p>Поручение исполняется банковской операцией с датой и номером; операция зачитывается по договору.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="start" class="start">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-num">6</span><h2>С чего начать</h2></div>
-    <div class="start-grid">
-      <div>
-        <p class="big">Нужны обмеры и чертежи помещения? Заказ начинается с договора и заявки на обмеры.</p>
-        <ol>
-          <li>Подпишите договор с заказчиком и приложение — оно задаёт условие выезда и допуск.</li>
-          <li>Обмерщик оформит заявку на обмеры и сверит её с условием выезда.</li>
-          <li>Дальше — обмеры, проверка архитектором и передача чертежей по акту.</li>
-        </ol>
-      </div>
-      <div class="stamp">
-        <h2>Что указать в заявке</h2>
-        <dl>
-          <div class="row"><dt>Помещение</dt><dd>обозначение помещения и корпус, адрес</dd></div>
-          <div class="row"><dt>Период</dt><dd>запрошенный период обмеров</dd></div>
-          <div class="row"><dt>Допуск</dt><dd>условие выезда: начало и окончание допуска</dd></div>
-        </dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>Light &amp; Partners · сайт-презентация</span>
-    <span>Составлено по онтологии рабочего процесса «Модель.owl»</span>
-  </div>
-</footer>
-
+    <svg class="drawing" viewBox="0 0 690 502" aria-hidden="true"><g fill="none" stroke="#9fcfbb" stroke-width=".92" stroke-linejoin="round">
+<g stroke="#87b6a7" opacity=".55" stroke-dasharray="8 4 1 4">
+<path d="M428 443L61.7 274.7" />
+<path d="M502 409L135.7 240.7" />
+<path d="M576 375L209.7 206.7" />
+<path d="M650 341L283.7 172.7" />
+<path d="M724 307L357.7 138.7" />
+<path d="M280 443L727.7 237.3" />
+<path d="M206 409L653.7 203.3" />
+<path d="M132 375L579.7 169.3" />
+<path d="M58 341L505.7 135.3" />
+<path d="M354 409L354 275" />
+<path d="M650 273L650 139" />
+<path d="M132 307L132 173" />
+<path d="M428 171L428 37" />
+<path d="M428 375L428 143" />
+<path d="M206 273L206 41" />
+<path d="M576 307L576 75" />
+<path d="M354 205L354 -27" />
+</g>
+<circle cx="428" cy="443" r="10" stroke="#789e90" fill="#103532"/><text x="428" y="446.4" text-anchor="middle" fill="#b8d7cc" stroke="none" font-size="10">1</text>
+<circle cx="502" cy="409" r="10" stroke="#789e90" fill="#103532"/><text x="502" y="412.4" text-anchor="middle" fill="#b8d7cc" stroke="none" font-size="10">2</text>
+<circle cx="576" cy="375" r="10" stroke="#789e90" fill="#103532"/><text x="576" y="378.4" text-anchor="middle" fill="#b8d7cc" stroke="none" font-size="10">3</text>
+<circle cx="650" cy="341" r="10" stroke="#789e90" fill="#103532"/><text x="650" y="344.4" text-anchor="middle" fill="#b8d7cc" stroke="none" font-size="10">4</text>
+<circle cx="724" cy="307" r="10" stroke="#789e90" fill="#103532"/><text x="724" y="310.4" text-anchor="middle" fill="#b8d7cc" stroke="none" font-size="10">5</text>
+<circle cx="280" cy="443" r="10" stroke="#789e90" fill="#103532"/><text x="280" y="446.4" text-anchor="middle" fill="#b8d7cc" stroke="none" font-size="10">А</text>
+<circle cx="206" cy="409" r="10" stroke="#789e90" fill="#103532"/><text x="206" y="412.4" text-anchor="middle" fill="#b8d7cc" stroke="none" font-size="10">Б</text>
+<circle cx="132" cy="375" r="10" stroke="#789e90" fill="#103532"/><text x="132" y="378.4" text-anchor="middle" fill="#b8d7cc" stroke="none" font-size="10">В</text>
+<circle cx="58" cy="341" r="10" stroke="#789e90" fill="#103532"/><text x="58" y="344.4" text-anchor="middle" fill="#b8d7cc" stroke="none" font-size="10">Г</text>
+<path d="M132 312L354 414L354 409L132 307Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M354 414L650 278L650 273L354 409Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M354 409L650 273L428 171L132 307Z" fill="#285850" fill-opacity=".94" stroke="#c6e4d7"/>
+<g opacity=".5" stroke-width=".6">
+<path d="M317 392L613 256" />
+<path d="M280 375L576 239" />
+<path d="M243 358L539 222" />
+<path d="M206 341L502 205" />
+<path d="M169 324L465 188" />
+<path d="M391 392L169 290" />
+<path d="M428 375L206 273" />
+<path d="M465 358L243 256" />
+<path d="M502 341L280 239" />
+<path d="M539 324L317 222" />
+<path d="M576 307L354 205" />
+<path d="M613 290L391 188" />
+</g>
+<g stroke-width=".8">
+<path d="M428 171L428 137" opacity=".58"/>
+<path d="M502 205L502 171" opacity=".58"/>
+<path d="M576 239L576 205" opacity=".58"/>
+<path d="M650 273L650 239" stroke="#a6d4c3"/>
+<path d="M652.96 271.64L652.96 237.64" stroke="#689b89"/>
+<path d="M354 205L354 171" opacity=".58"/>
+<path d="M428 239L428 205" opacity=".58"/>
+<path d="M502 273L502 239" opacity=".58"/>
+<path d="M576 307L576 273" stroke="#a6d4c3"/>
+<path d="M578.96 305.64L578.96 271.64" stroke="#689b89"/>
+<path d="M280 239L280 205" opacity=".58"/>
+<path d="M354 273L354 239" opacity=".58"/>
+<path d="M428 307L428 273" opacity=".58"/>
+<path d="M502 341L502 307" stroke="#a6d4c3"/>
+<path d="M504.96 339.64L504.96 305.64" stroke="#689b89"/>
+<path d="M206 273L206 239" opacity=".58"/>
+<path d="M280 307L280 273" opacity=".58"/>
+<path d="M354 341L354 307" opacity=".58"/>
+<path d="M428 375L428 341" stroke="#a6d4c3"/>
+<path d="M430.96 373.64L430.96 339.64" stroke="#689b89"/>
+<path d="M132 307L132 273" stroke="#a6d4c3"/>
+<path d="M134.96 305.64L134.96 271.64" stroke="#689b89"/>
+<path d="M206 341L206 307" stroke="#a6d4c3"/>
+<path d="M208.96 339.64L208.96 305.64" stroke="#689b89"/>
+<path d="M280 375L280 341" stroke="#a6d4c3"/>
+<path d="M282.96 373.64L282.96 339.64" stroke="#689b89"/>
+<path d="M354 409L354 375" stroke="#a6d4c3"/>
+<path d="M356.96 407.64L356.96 373.64" stroke="#689b89"/>
+<path d="M354 409L280 346L354 380L280 375" stroke="#aad3c1"/>
+<path d="M576 307L650 244L576 278L650 273" stroke="#aad3c1"/>
+<path d="M206 341L132 278L206 312L132 307" stroke="#aad3c1"/>
+</g>
+<path d="M132 278L354 380L354 375L132 273Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M354 380L650 244L650 239L354 375Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M354 375L650 239L428 137L132 273Z" fill="#285850" fill-opacity=".94" stroke="#c6e4d7"/>
+<g opacity=".5" stroke-width=".6">
+<path d="M317 358L613 222" />
+<path d="M280 341L576 205" />
+<path d="M243 324L539 188" />
+<path d="M206 307L502 171" />
+<path d="M169 290L465 154" />
+<path d="M391 358L169 256" />
+<path d="M428 341L206 239" />
+<path d="M465 324L243 222" />
+<path d="M502 307L280 205" />
+<path d="M539 290L317 188" />
+<path d="M576 273L354 171" />
+<path d="M613 256L391 154" />
+</g>
+<g stroke-width=".8">
+<path d="M428 137L428 103" opacity=".58"/>
+<path d="M502 171L502 137" opacity=".58"/>
+<path d="M576 205L576 171" opacity=".58"/>
+<path d="M650 239L650 205" stroke="#a6d4c3"/>
+<path d="M652.96 237.64L652.96 203.64" stroke="#689b89"/>
+<path d="M354 171L354 137" opacity=".58"/>
+<path d="M428 205L428 171" opacity=".58"/>
+<path d="M502 239L502 205" opacity=".58"/>
+<path d="M576 273L576 239" stroke="#a6d4c3"/>
+<path d="M578.96 271.64L578.96 237.64" stroke="#689b89"/>
+<path d="M280 205L280 171" opacity=".58"/>
+<path d="M354 239L354 205" opacity=".58"/>
+<path d="M428 273L428 239" opacity=".58"/>
+<path d="M502 307L502 273" stroke="#a6d4c3"/>
+<path d="M504.96 305.64L504.96 271.64" stroke="#689b89"/>
+<path d="M206 239L206 205" opacity=".58"/>
+<path d="M280 273L280 239" opacity=".58"/>
+<path d="M354 307L354 273" opacity=".58"/>
+<path d="M428 341L428 307" stroke="#a6d4c3"/>
+<path d="M430.96 339.64L430.96 305.64" stroke="#689b89"/>
+<path d="M132 273L132 239" stroke="#a6d4c3"/>
+<path d="M134.96 271.64L134.96 237.64" stroke="#689b89"/>
+<path d="M206 307L206 273" stroke="#a6d4c3"/>
+<path d="M208.96 305.64L208.96 271.64" stroke="#689b89"/>
+<path d="M280 341L280 307" stroke="#a6d4c3"/>
+<path d="M282.96 339.64L282.96 305.64" stroke="#689b89"/>
+<path d="M354 375L354 341" stroke="#a6d4c3"/>
+<path d="M356.96 373.64L356.96 339.64" stroke="#689b89"/>
+<path d="M354 375L280 312L354 346L280 341" stroke="#aad3c1"/>
+<path d="M576 273L650 210L576 244L650 239" stroke="#aad3c1"/>
+<path d="M206 307L132 244L206 278L132 273" stroke="#aad3c1"/>
+</g>
+<path d="M132 244L354 346L354 341L132 239Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M354 346L650 210L650 205L354 341Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M354 341L650 205L428 103L132 239Z" fill="#285850" fill-opacity=".94" stroke="#c6e4d7"/>
+<g opacity=".5" stroke-width=".6">
+<path d="M317 324L613 188" />
+<path d="M280 307L576 171" />
+<path d="M243 290L539 154" />
+<path d="M206 273L502 137" />
+<path d="M169 256L465 120" />
+<path d="M391 324L169 222" />
+<path d="M428 307L206 205" />
+<path d="M465 290L243 188" />
+<path d="M502 273L280 171" />
+<path d="M539 256L317 154" />
+<path d="M576 239L354 137" />
+<path d="M613 222L391 120" />
+</g>
+<g stroke-width=".8">
+<path d="M428 103L428 69" opacity=".58"/>
+<path d="M502 137L502 103" opacity=".58"/>
+<path d="M576 171L576 137" opacity=".58"/>
+<path d="M650 205L650 171" stroke="#a6d4c3"/>
+<path d="M652.96 203.64L652.96 169.64" stroke="#689b89"/>
+<path d="M354 137L354 103" opacity=".58"/>
+<path d="M428 171L428 137" opacity=".58"/>
+<path d="M502 205L502 171" opacity=".58"/>
+<path d="M576 239L576 205" stroke="#a6d4c3"/>
+<path d="M578.96 237.64L578.96 203.64" stroke="#689b89"/>
+<path d="M280 171L280 137" opacity=".58"/>
+<path d="M354 205L354 171" opacity=".58"/>
+<path d="M428 239L428 205" opacity=".58"/>
+<path d="M502 273L502 239" stroke="#a6d4c3"/>
+<path d="M504.96 271.64L504.96 237.64" stroke="#689b89"/>
+<path d="M206 205L206 171" opacity=".58"/>
+<path d="M280 239L280 205" opacity=".58"/>
+<path d="M354 273L354 239" opacity=".58"/>
+<path d="M428 307L428 273" stroke="#a6d4c3"/>
+<path d="M430.96 305.64L430.96 271.64" stroke="#689b89"/>
+<path d="M132 239L132 205" stroke="#a6d4c3"/>
+<path d="M134.96 237.64L134.96 203.64" stroke="#689b89"/>
+<path d="M206 273L206 239" stroke="#a6d4c3"/>
+<path d="M208.96 271.64L208.96 237.64" stroke="#689b89"/>
+<path d="M280 307L280 273" stroke="#a6d4c3"/>
+<path d="M282.96 305.64L282.96 271.64" stroke="#689b89"/>
+<path d="M354 341L354 307" stroke="#a6d4c3"/>
+<path d="M356.96 339.64L356.96 305.64" stroke="#689b89"/>
+<path d="M354 341L280 278L354 312L280 307" stroke="#aad3c1"/>
+<path d="M576 239L650 176L576 210L650 205" stroke="#aad3c1"/>
+<path d="M206 273L132 210L206 244L132 239" stroke="#aad3c1"/>
+</g>
+<path d="M132 210L354 312L354 307L132 205Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M354 312L650 176L650 171L354 307Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M354 307L650 171L428 69L132 205Z" fill="#285850" fill-opacity=".94" stroke="#c6e4d7"/>
+<g opacity=".5" stroke-width=".6">
+<path d="M317 290L613 154" />
+<path d="M280 273L576 137" />
+<path d="M243 256L539 120" />
+<path d="M206 239L502 103" />
+<path d="M169 222L465 86" />
+<path d="M391 290L169 188" />
+<path d="M428 273L206 171" />
+<path d="M465 256L243 154" />
+<path d="M502 239L280 137" />
+<path d="M539 222L317 120" />
+<path d="M576 205L354 103" />
+<path d="M613 188L391 86" />
+</g>
+<g stroke-width=".8">
+<path d="M354 103L354 66" opacity=".58"/>
+<path d="M428 137L428 100" opacity=".58"/>
+<path d="M502 171L502 134" opacity=".58"/>
+<path d="M576 205L576 168" stroke="#a6d4c3"/>
+<path d="M578.96 203.64L578.96 166.64" stroke="#689b89"/>
+<path d="M280 137L280 100" opacity=".58"/>
+<path d="M354 171L354 134" opacity=".58"/>
+<path d="M428 205L428 168" opacity=".58"/>
+<path d="M502 239L502 202" stroke="#a6d4c3"/>
+<path d="M504.96 237.64L504.96 200.64" stroke="#689b89"/>
+<path d="M206 171L206 134" stroke="#a6d4c3"/>
+<path d="M208.96 169.64L208.96 132.64" stroke="#689b89"/>
+<path d="M280 205L280 168" stroke="#a6d4c3"/>
+<path d="M282.96 203.64L282.96 166.64" stroke="#689b89"/>
+<path d="M354 239L354 202" stroke="#a6d4c3"/>
+<path d="M356.96 237.64L356.96 200.64" stroke="#689b89"/>
+<path d="M428 273L428 236" stroke="#a6d4c3"/>
+<path d="M430.96 271.64L430.96 234.64" stroke="#689b89"/>
+<path d="M428 273L354 207L428 241L354 239" stroke="#aad3c1"/>
+<path d="M502 239L576 173L502 207L576 205" stroke="#aad3c1"/>
+<path d="M280 205L206 139L280 173L206 171" stroke="#aad3c1"/>
+</g>
+<path d="M206 139L428 241L428 236L206 134Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M428 241L576 173L576 168L428 236Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M428 236L576 168L354 66L206 134Z" fill="#285850" fill-opacity=".94" stroke="#c6e4d7"/>
+<g opacity=".5" stroke-width=".6">
+<path d="M391 219L539 151" />
+<path d="M354 202L502 134" />
+<path d="M317 185L465 117" />
+<path d="M280 168L428 100" />
+<path d="M243 151L391 83" />
+<path d="M465 219L243 117" />
+<path d="M502 202L280 100" />
+<path d="M539 185L317 83" />
+</g>
+<g stroke-width=".8">
+<path d="M354 66L354 29" opacity=".58"/>
+<path d="M428 100L428 63" opacity=".58"/>
+<path d="M502 134L502 97" opacity=".58"/>
+<path d="M576 168L576 131" stroke="#a6d4c3"/>
+<path d="M578.96 166.64L578.96 129.64" stroke="#689b89"/>
+<path d="M280 100L280 63" opacity=".58"/>
+<path d="M354 134L354 97" opacity=".58"/>
+<path d="M428 168L428 131" opacity=".58"/>
+<path d="M502 202L502 165" stroke="#a6d4c3"/>
+<path d="M504.96 200.64L504.96 163.64" stroke="#689b89"/>
+<path d="M206 134L206 97" stroke="#a6d4c3"/>
+<path d="M208.96 132.64L208.96 95.64" stroke="#689b89"/>
+<path d="M280 168L280 131" stroke="#a6d4c3"/>
+<path d="M282.96 166.64L282.96 129.64" stroke="#689b89"/>
+<path d="M354 202L354 165" stroke="#a6d4c3"/>
+<path d="M356.96 200.64L356.96 163.64" stroke="#689b89"/>
+<path d="M428 236L428 199" stroke="#a6d4c3"/>
+<path d="M430.96 234.64L430.96 197.64" stroke="#689b89"/>
+<path d="M428 236L354 170L428 204L354 202" stroke="#aad3c1"/>
+<path d="M502 202L576 136L502 170L576 168" stroke="#aad3c1"/>
+<path d="M280 168L206 102L280 136L206 134" stroke="#aad3c1"/>
+</g>
+<path d="M206 102L428 204L428 199L206 97Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M428 204L576 136L576 131L428 199Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M428 199L576 131L354 29L206 97Z" fill="#285850" fill-opacity=".94" stroke="#c6e4d7"/>
+<g opacity=".5" stroke-width=".6">
+<path d="M391 182L539 114" />
+<path d="M354 165L502 97" />
+<path d="M317 148L465 80" />
+<path d="M280 131L428 63" />
+<path d="M243 114L391 46" />
+<path d="M465 182L243 80" />
+<path d="M502 165L280 63" />
+<path d="M539 148L317 46" />
+</g>
+<g stroke-width=".8">
+<path d="M354 29L354 -8" opacity=".58"/>
+<path d="M428 63L428 26" opacity=".58"/>
+<path d="M502 97L502 60" opacity=".58"/>
+<path d="M576 131L576 94" stroke="#a6d4c3"/>
+<path d="M578.96 129.64L578.96 92.64" stroke="#689b89"/>
+<path d="M280 63L280 26" opacity=".58"/>
+<path d="M354 97L354 60" opacity=".58"/>
+<path d="M428 131L428 94" opacity=".58"/>
+<path d="M502 165L502 128" stroke="#a6d4c3"/>
+<path d="M504.96 163.64L504.96 126.64" stroke="#689b89"/>
+<path d="M206 97L206 60" stroke="#a6d4c3"/>
+<path d="M208.96 95.64L208.96 58.64" stroke="#689b89"/>
+<path d="M280 131L280 94" stroke="#a6d4c3"/>
+<path d="M282.96 129.64L282.96 92.64" stroke="#689b89"/>
+<path d="M354 165L354 128" stroke="#a6d4c3"/>
+<path d="M356.96 163.64L356.96 126.64" stroke="#689b89"/>
+<path d="M428 199L428 162" stroke="#a6d4c3"/>
+<path d="M430.96 197.64L430.96 160.64" stroke="#689b89"/>
+<path d="M428 199L354 133L428 167L354 165" stroke="#aad3c1"/>
+<path d="M502 165L576 99L502 133L576 131" stroke="#aad3c1"/>
+<path d="M280 131L206 65L280 99L206 97" stroke="#aad3c1"/>
+</g>
+<path d="M206 65L428 167L428 162L206 60Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M428 167L576 99L576 94L428 162Z" fill="#276255" stroke="#a5cdbb"/>
+<path d="M428 162L576 94L354 -8L206 60Z" fill="#285850" fill-opacity=".94" stroke="#c6e4d7"/>
+<g opacity=".5" stroke-width=".6">
+<path d="M391 145L539 77" />
+<path d="M354 128L502 60" />
+<path d="M317 111L465 43" />
+<path d="M280 94L428 26" />
+<path d="M243 77L391 9" />
+<path d="M465 145L243 43" />
+<path d="M502 128L280 26" />
+<path d="M539 111L317 9" />
+</g>
+<path d="M428 148.4L546.4 94L354 5.6L235.6 60Z" stroke="#bcdfcd" stroke-width=".7"/>
+<path d="M416.9 119.9L446.5 106.3L426.15 96.95L396.55 110.55Z" fill="#143532"/>
+<path d="M416.9 114.9L446.5 101.3L426.15 91.95L396.55 105.55Z" fill="#46796b"/>
+<path d="M416.9 119.9L416.9 114.9" />
+<path d="M396.55 110.55L396.55 105.55" />
+<path d="M446.5 106.3L446.5 101.3" />
+<path d="M387.3 106.3L416.9 92.7L396.55 83.35L366.95 96.95Z" fill="#143532"/>
+<path d="M387.3 101.3L416.9 87.7L396.55 78.35L366.95 91.95Z" fill="#46796b"/>
+<path d="M387.3 106.3L387.3 101.3" />
+<path d="M366.95 96.95L366.95 91.95" />
+<path d="M416.9 92.7L416.9 87.7" />
+<path d="M357.7 92.7L387.3 79.1L366.95 69.75L337.35 83.35Z" fill="#143532"/>
+<path d="M357.7 87.7L387.3 74.1L366.95 64.75L337.35 78.35Z" fill="#46796b"/>
+<path d="M357.7 92.7L357.7 87.7" />
+<path d="M337.35 83.35L337.35 78.35" />
+<path d="M387.3 79.1L387.3 74.1" />
+<g stroke="#ff8553" stroke-width="3" stroke-linejoin="round">
+<path d="M169 358L206 341L206 262L354 330L450.2 285.8L450.2 179.8L539 139L539 106L428 55L383.6 75.4" />
+<circle cx="206" cy="262" r="3.5" fill="#163b35" stroke-width="1.9"/>
+<circle cx="450.2" cy="285.8" r="3.5" fill="#163b35" stroke-width="1.9"/>
+<circle cx="539" cy="139" r="3.5" fill="#163b35" stroke-width="1.9"/>
+<circle cx="383.6" cy="75.4" r="3.5" fill="#163b35" stroke-width="1.9"/>
+</g>
+</g></svg>
+  </div></section>
+  <section class="wrap" id="projects">
+    <div class="intro"><h2>Проектные задачи</h2><p>Шесть идей для инженерных проектов по материалам программы СКОЛКОВО «Директор по ИИ». Откройте вопрос, чтобы увидеть рекомендации и источники.</p></div>
+    <div class="grid"><a class="case" href="skolkovo/knowledge/index.html#id=3-56e08b0232e9"><span><b>01</b> Исходные данные<i>↗</i></span><h3>Как проверить исходные данные перед началом проектирования объекта?</h3></a>
+<a class="case" href="skolkovo/knowledge/index.html#id=3-dfb692b6e412"><span><b>02</b> Задание<i>↗</i></span><h3>Как поставить проектировщику задачу на раздел проектной документации?</h3></a>
+<a class="case" href="skolkovo/knowledge/index.html#id=3-c9bec00ea08c"><span><b>03</b> Смежные разделы<i>↗</i></span><h3>Как согласовать изменения между смежными инженерными разделами?</h3></a>
+<a class="case" href="skolkovo/knowledge/index.html#id=3-7b347293f303"><span><b>04</b> Экспертиза<i>↗</i></span><h3>Как отслеживать замечания экспертизы до их закрытия?</h3></a>
+<a class="case" href="skolkovo/knowledge/index.html#id=3-f6cef535f0ba"><span><b>05</b> Сроки<i>↗</i></span><h3>Как отделить время проектирования от ожидания исходных данных и согласований?</h3></a>
+<a class="case" href="skolkovo/knowledge/index.html#id=3-3c378534c983"><span><b>06</b> Проверка с ИИ<i>↗</i></span><h3>Как испытать ИИ на проверке комплектности проектной документации?</h3></a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Light &amp; Partners</span><a href="skolkovo/knowledge/index.html">База знаний</a><a href="https://github.com/Sdgit77/light-and-partners/tree/main/skolkovo">Архив курса на GitHub ↗</a></div></footer>
 </body>
 </html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>База знаний · Сколково · Light &amp; Partners</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="#" id="home" class="brand" aria-label="База знаний, на главную"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><path d="M2 5h9v23h13v8H2zM15 5h22v23h-9V13H15z" fill="currentColor"/><circle cx="19.5" cy="20.5" r="4.5" fill="#e8663d"/></svg>Light &amp; Partners</a>
+  <span class="divide"></span><span class="school">СКОЛКОВО</span>
+  <nav><button id="collection" class="quiet" aria-pressed="false"><i data-icon="bookmark"></i><span>Подборка</span><b id="count">0</b></button>
+  <a id="archive" class="quiet" target="_blank" rel="noopener" href="https://github.com/Sdgit77/light-and-partners/tree/main/skolkovo" title="Исходные материалы на GitHub" aria-label="Исходные материалы на GitHub"><i data-icon="folder"></i><span>Архив</span><i data-icon="external"></i></a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <svg class="art" viewBox="0 0 514 280" fill="none" aria-hidden="true" id="art"></svg>
+    <div class="feature">
+      <div class="eyebrow"><b></b> Директор по ИИ <span> / </span> 2 модуля</div>
+      <h1>База знаний</h1>
+      <form id="search" role="search">
+        <i data-icon="search"></i>
+        <input id="q" type="search" aria-label="Поиск по базе знаний" autocomplete="off" spellcheck="false" placeholder="Найти ответ, термин или фрагмент лекции…" maxlength="240">
+        <button type="button" id="erase" aria-label="Очистить запрос" hidden><i data-icon="close"></i></button><kbd id="shortcut">/</kbd>
+      </form>
+      <div class="suggest"><span>Например</span><button>Границы модуля</button><button>ЗЕВС</button><button>Light &amp; Partners</button><button>204 м³ щебня</button></div>
+    </div>
+  </section>
+  <section id="parts" class="parts" aria-label="Разделы базы знаний"></section>
+  <section class="controls" aria-label="Фильтры">
+    <div id="summary" role="status" aria-live="polite">Загружаем материалы…</div>
+    <div class="filters">
+      <button id="export" hidden><i data-icon="download"></i>Скачать подборку</button>
+      <label><i data-icon="list"></i><select id="kind" aria-label="Формат"><option value="">Все форматы</option></select><i data-icon="down"></i></label>
+      <label><i data-icon="person"></i><select id="author" aria-label="Преподаватель"><option value="">Все преподаватели</option></select><i data-icon="down"></i></label>
+      <button id="reset" hidden>Сбросить</button>
+    </div>
+  </section>
+  <div class="panel" id="panel" hidden>
+    <div class="stream" id="stream"><div id="list" aria-label="Результаты поиска"></div><button id="more" hidden>Показать ещё</button></div>
+    <article id="reader" tabindex="-1" aria-label="Выбранный материал"></article>
+  </div>
+  <div id="blank" class="blank" hidden></div>
+  <footer><a href="https://sdgit77.github.io/light-and-partners/">Light &amp; Partners · Проектно-инженерная компания в строительстве ↗</a><span id="stats"></span><span id="date"></span></footer>
+  <noscript>Для поиска в браузере нужен JavaScript. <a href="https://github.com/Sdgit77/light-and-partners/tree/main/skolkovo">Перейти к оглавлению</a></noscript>
+</main>
+<div id="toast" role="status" hidden></div>
+<script id="data" type="application/octet-stream"><!--DATA--></script>
+<script>/*ENGINE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

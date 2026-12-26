@@ -1,67 +1,39 @@
-# INDEX — Light & Partners · индекс репозитория
+# Light & Partners · Индекс репозитория
 
-**Компания:** Light & Partners — проектно-инженерная компания в области строительства. Сайт компании: https://lightpartners.ru
-**Репозиторий:** https://github.com/Sdgit77/light-and-partners · ветка `main` · 1223 файла, 58 папок, ~105 МБ
-**Публикация:** https://sdgit77.github.io/light-and-partners/
-**Что здесь:** учебные материалы — онтология «Модель.owl» (учебная модель процесса), артефакты по ней, бизнес-страницы и архив курса «СКОЛКОВО · Директор по ИИ». Всё разделено на три зоны — по одному агенту на зону.
+[Light & Partners](https://lightpartners.ru) — проектно-инженерная компания в строительстве.
+
+[Главная страница](https://sdgit77.github.io/light-and-partners/) · [Поиск](https://sdgit77.github.io/light-and-partners/skolkovo/knowledge/) · [Индекс JSON](index.json) · [Архив](skolkovo/README.md)
 
 ## Три агента
 
-| Агент | Карточка | Зона | Отвечает на вопросы |
+| Карточка | Профиль Codex | Раздел поиска | Что поручить |
 |---|---|---|---|
-| 1. «Онтология» | [`agent-1-ontologiya.md`](agent-1-ontologiya.md) | `model.owl`, `ontologiya-graf.html`, `ontologiya-graf.svg` | классы, связи, правила и ограничения, выводы |
-| 2. «Бизнес» | [`agent-2-biznes.md`](agent-2-biznes.md) | `index.html`, `shema-raboty-kompanii.svg`, `unit-ekonomika-proekta.xlsx`, `pamyatka-obmershchika.docx`, `biznes-light-and-partners.html`, `biznes-po-kursu.html`, `README.md`, `INDEX.md` | компания, заказ, документы, экономика |
-| 3. «Машина знаний» | [`agent-3-znaniya.md`](agent-3-znaniya.md) | папка `skolkovo/` (1213 файлов) | курс «Директор по ИИ»: занятия, слайды, расшифровки, глоссарий |
+| [Онтология](agent-1-ontologiya.md) | [sk_ontology](.codex/agents/sk_ontology.toml) | [Данные и онтологии](https://sdgit77.github.io/light-and-partners/skolkovo/knowledge/#p=2&k=0) | Определить объекты, связи и правила перехода между состояниями |
+| [Бизнес](agent-2-biznes.md) | [sk_strategy](.codex/agents/sk_strategy.toml) | [Стратегия и ИИ](https://sdgit77.github.io/light-and-partners/skolkovo/knowledge/#p=1&k=0) | Выбрать показатель и оценить эффект внедрения |
+| [Машина знаний](agent-3-znaniya.md) | [sk_practice](.codex/agents/sk_practice.toml) | [Практика](https://sdgit77.github.io/light-and-partners/skolkovo/knowledge/#p=3&k=0) | Найти источник и разобрать прикладную задачу |
 
-Машиночитаемая версия индекса — [`index.json`](index.json).
+## С чего начать
 
-## Маршрутизация вопросов
+- [Шесть задач для инженерных проектов](https://sdgit77.github.io/light-and-partners/#projects) открывают примеры с рекомендациями для обсуждения в компании.
+- [База знаний](skolkovo/knowledge/index.html) включает 4 578 записей. В каждом из трёх разделов есть 34 коротких ответа со ссылками на источники.
+- [Инструкция](skolkovo/knowledge/README.md) описывает поиск, выгрузку подборки и работу с агентами. В командной строке параметр `--part` выбирает раздел базы по его коду. Код указан в профиле каждого агента.
 
-| Вопрос | Агент | Куда смотреть |
-|---|---|---|
-| Кто исполнитель этапа? Что ведёт к передаче? Какие ограничения у класса? | 1 · Онтология | `model.owl`, `ontologiya-graf.html` |
-| Чем занимается компания? Как идёт заказ? Что получает заказчик? | 2 · Бизнес | `index.html`, `biznes-light-and-partners.html` |
-| Сколько стоит проект? Сколько циклов доработки выдержит? Как устроена оплата? | 2 · Бизнес | `unit-ekonomika-proekta.xlsx`, `biznes-po-kursu.html` |
-| Что такое модульная архитектура, карта состояний, машина знаний? | 3 · Машина знаний | `skolkovo/summaries.md`, `skolkovo/m2/` |
-| Что сказал спикер на занятии? Где слайд или кадр? | 3 · Машина знаний | `skolkovo/index.md`, `skolkovo/presentations.md`, `skolkovo/frames.md` |
-| Что означает термин курса? | 3 · Машина знаний | `skolkovo/glossary.md` |
+## Архив программы СКОЛКОВО «Директор по ИИ»
 
-## Корневые файлы
-
-| Файл | Размер | Агент | Что это |
-|---|---|---|---|
-| `README.md` | 5,0 КБ | 2 | вход в репозиторий |
-| `INDEX.md` | — | 2 | этот индекс и три агента |
-| `index.json` | — | 2 | машиночитаемый индекс репозитория |
-| `agent-1-ontologiya.md` | — | 1 | карточка агента «Онтология» |
-| `agent-2-biznes.md` | — | 2 | карточка агента «Бизнес» |
-| `agent-3-znaniya.md` | — | 3 | карточка агента «Машина знаний» |
-| `index.html` | 34,9 КБ | 2 | сайт-презентация: чем занимается бюро, как идёт заказ, что получает заказчик |
-| `shema-raboty-kompanii.svg` | 11,6 КБ | 2 | схема работы компании: договор → приложение → условие выезда → заявка → обмеры → проверка → доработка/передача → акт; оплата |
-| `unit-ekonomika-proekta.xlsx` | 17,4 КБ | 2 | юнит-экономика: 5 листов, 91 формула |
-| `pamyatka-obmershchika.docx` | 11,8 КБ | 2 | памятка обмерщика на 1 страницу |
-| `biznes-light-and-partners.html` | 30,4 КБ | 2 | бизнес целиком: бизнес-модель, процесс, экономика, правила онтологии, границы |
-| `biznes-po-kursu.html` | 41,0 КБ | 2 | бизнес по материалам курса: модули, карта состояний, учёт, онтология, машина знаний, агенты, экономика |
-| `model.owl` | 17,4 КБ | 1 | онтология процесса, OWL, функциональный синтаксис: 31 класс, 19 SubClassOf, 45 объектных свойств, 15 свойств-значений |
-| `ontologiya-graf.html` | 97,2 КБ | 1 | интерактивный граф онтологии: поиск, фильтр связей, карточка класса |
-| `ontologiya-graf.svg` | 65,4 КБ | 1 | статичный граф онтологии |
-
-## Зона 3 — `skolkovo/` (машина знаний)
-
-Учебный архив курса «СКОЛКОВО · Директор по ИИ»: 1213 файлов, ~105 МБ. 34 занятия, 844 карточки слайдов, 289 описаний кадров, 248 терминов, 10 спикеров, 25 медиафайлов.
+В исходной части архива 1 213 файлов. В двух модулях 34 занятия, 844 карточки слайдов, 289 описаний кадров, 248 терминов, 10 спикеров и 25 медиафайлов.
 
 ### Документы
 
 | Файл | Размер | Что это |
 |---|---|---|
-| `skolkovo/README.md` | 13 КБ | вход: расписание занятий по дням со ссылками |
-| `skolkovo/summaries.md` | 71 КБ | краткие содержания занятий по дням |
-| `skolkovo/index.md` | 102 КБ | подробное оглавление: занятия и отдельные слайды |
-| `skolkovo/presentations.md` | 34 КБ | презентации и пособия по модулям |
-| `skolkovo/frames.md` | 48 КБ | описания кадров с экрана и доски |
-| `skolkovo/glossary.md` | 54 КБ | глоссарий: 248 терминов |
-| `skolkovo/projects.md` | 3 КБ | групповые проекты и документы команд |
-| `skolkovo/schedule/m1.md`, `m2.md` | 5 + 7 КБ | расписания модулей |
+| [skolkovo/README.md](skolkovo/README.md) | 13 КБ | вход: расписание занятий по дням со ссылками |
+| [skolkovo/summaries.md](skolkovo/summaries.md) | 71 КБ | краткие содержания занятий по дням |
+| [skolkovo/index.md](skolkovo/index.md) | 102 КБ | подробное оглавление: занятия и отдельные слайды |
+| [skolkovo/presentations.md](skolkovo/presentations.md) | 34 КБ | презентации и пособия по модулям |
+| [skolkovo/frames.md](skolkovo/frames.md) | 48 КБ | описания кадров с экрана и доски |
+| [skolkovo/glossary.md](skolkovo/glossary.md) | 54 КБ | глоссарий: 248 терминов |
+| [skolkovo/projects.md](skolkovo/projects.md) | 3 КБ | групповые проекты и документы команд |
+| [skolkovo/schedule/m1.md](skolkovo/schedule/m1.md), `m2.md` | 5 + 7 КБ | расписания модулей |
 | `skolkovo/speakers/*.md` | 10 файлов, 22 КБ | карточки спикеров |
 
 ### Структура
@@ -140,24 +112,6 @@
 - Модуль 1 (12): gureev-reading, gureev, kantor, klochko, makin-prep, makin (+zip), petukhov, sebrant-books, sebrant, self-assessment, verkhovsky.
 - Модуль 2 (13): banks (pdf, pptx), domanitsky, gureev, klochko-demo, klochko, maytak, opening, production, rock-pro (+zip), workbook (pdf, pptx).
 
-## Статистика репозитория
+## Обновление
 
-| Тип | Файлов | Объём |
-|---|---|---|
-| md | 1189 | ~7,7 МБ |
-| pdf | 21 | ~96 МБ |
-| html | 4 | 199 КБ |
-| svg | 2 | 75 КБ |
-| zip | 2 | 572 КБ |
-| pptx | 2 | 187 КБ |
-| owl | 1 | 17 КБ |
-| docx | 1 | 12 КБ |
-| xlsx | 1 | 17 КБ |
-
-Всего 1223 файла, 58 папок, ~105 МБ.
-
-## Как обновлять индекс
-
-- Новый файл в корне — добавить строку в «Корневые файлы» и в карточку агента, к которому он относится.
-- Новый файл в `skolkovo/` — обновить счётчики в разделе «Зона 3» и в `index.json`.
-- Изменился состав агентов — обновить таблицу «Три агента» и карточки `agent-*.md`.
+После изменения состава архива проверьте [индекс JSON](index.json) и [расписание](skolkovo/README.md). Обновите ссылки в [ответах](skolkovo/knowledge/curated/) и [пересоберите поиск](skolkovo/knowledge/README.md#пересборка-и-проверка).
