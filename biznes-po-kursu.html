@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light &amp; Partners — бизнес по материалам курса «Директор по ИИ»</title>
+<meta name="description" content="Весь бизнес Light &amp; Partners, собранный по учебным материалам «СКОЛКОВО · Директор по ИИ»: модульная архитектура, карта состояний, учёт, онтология, машина знаний, агентная трансформация, экономика.">
+<style>
+  :root{
+    --paper:#F2F3EE; --paper-2:#E7EAE4; --card:#FCFCF8;
+    --ink:#14212B; --soft:#46545F; --line:#C3C7BE;
+    --red:#B4361F; --blue:#1F5A80; --green:#1D6647; --ochre:#97520F; --violet:#6B4A8A;
+    --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62}
+  ::selection{background:var(--ink);color:var(--paper)}
+  a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .sans{font-family:var(--sans)}
+
+  header.top{border-bottom:1px solid var(--ink)}
+  header.top .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+  .brand b{font:700 24px/1 var(--sans);letter-spacing:-.01em}
+  .brand span{font:400 13px/1 var(--sans);color:var(--soft)}
+  nav.menu{display:flex;gap:18px;flex-wrap:wrap;font:500 13.5px/1.4 var(--sans)}
+  nav.menu a{text-decoration:none;color:var(--soft)}
+  nav.menu a:hover{color:var(--ink);text-decoration:underline}
+
+  .hero{padding:68px 0 58px;border-bottom:1px solid var(--ink)}
+  .hero .wrap{display:grid;grid-template-columns:1.35fr .85fr;gap:56px;align-items:start}
+  .kicker{font:600 14px/1.4 var(--sans);color:var(--soft);margin:0 0 22px}
+  h1{font:700 clamp(32px,4.2vw,54px)/1.07 var(--sans);letter-spacing:-.025em;margin:0 0 26px;max-width:18ch}
+  .lead{font-size:20px;margin:0 0 20px;max-width:52ch;color:#22303b}
+  .lead.small{font-size:16px;color:var(--soft);margin-bottom:0}
+
+  .stamp{border:1.5px solid var(--ink);background:var(--card)}
+  .stamp h2{font:700 13px/1 var(--sans);letter-spacing:.06em;color:var(--soft);margin:0;padding:14px 18px;border-bottom:1px solid var(--ink)}
+  .stamp dl{margin:0}
+  .stamp .row{display:grid;grid-template-columns:118px 1fr;border-bottom:1px solid var(--line)}
+  .stamp .row:last-child{border-bottom:0}
+  .stamp dt{font:600 13px/1.35 var(--sans);color:var(--soft);padding:12px 14px 12px 18px;border-right:1px solid var(--line)}
+  .stamp dd{margin:0;font:400 14.5px/1.4 var(--serif);padding:11px 16px}
+
+  section{padding:72px 0;border-bottom:1px solid var(--ink)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin:0 0 30px}
+  .sec-num{font:600 14px/1 var(--sans);color:var(--red);min-width:28px}
+  h2{font:700 clamp(26px,3.2vw,40px)/1.12 var(--sans);letter-spacing:-.02em;margin:0;max-width:30ch}
+  .intro{font-size:20px;max-width:64ch;margin:0 0 38px;color:#22303b}
+  .src{font:400 13.5px/1.5 var(--sans);color:var(--soft);margin:-22px 0 34px}
+
+  /* 4 принципа */
+  .four{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--ink)}
+  .four article{padding:24px 26px 10px 0;border-bottom:1px solid var(--line)}
+  .four article:nth-child(even){padding-left:26px;border-left:1px solid var(--line);padding-right:0}
+  .four h3{font:700 19px/1.25 var(--sans);margin:0 0 4px}
+  .four .who2{font:600 12.5px/1.4 var(--sans);color:var(--soft);margin:0 0 10px}
+  .four p{margin:0 0 10px;font-size:16.5px;color:#2f3d49}
+
+  /* шаги-цепочка */
+  .chain{display:flex;flex-wrap:wrap;margin:0 0 34px;border:1.5px solid var(--ink);background:var(--card)}
+  .chain .step{flex:1 1 150px;padding:14px 16px;border-right:1px solid var(--line)}
+  .chain .step:last-child{border-right:0;background:var(--paper-2)}
+  .chain b{display:block;font:700 15px/1.3 var(--sans)}
+  .chain span{display:block;font-size:13px;color:var(--soft);line-height:1.4;margin-top:4px}
+
+  /* таблицы */
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font:400 15.5px/1.42 var(--serif)}
+  th{font:600 12.5px/1.3 var(--sans);color:#fff;background:var(--ink);text-align:left;padding:10px 12px;vertical-align:bottom}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  td b{font-family:var(--sans);font-size:15px}
+  tr.total td{font-weight:700;border-top:1.5px solid var(--ink)}
+  .num{text-align:right;white-space:nowrap}
+  .muted{color:var(--soft);font-size:14px;font-family:var(--sans)}
+  .tbl-note{font:400 13.5px/1.5 var(--sans);color:var(--soft);margin:12px 0 0}
+
+  /* два столбца списков */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+  .list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;color:#2f3d49}
+  .list li b{font-family:var(--sans);font-size:15px}
+  .list.have li::before{content:"есть · ";font:600 12px/1 var(--sans);color:var(--green);letter-spacing:.03em}
+  .list.gap li::before{content:"нет · ";font:600 12px/1 var(--sans);color:var(--red);letter-spacing:.03em}
+  .col-title{font:700 15px/1.3 var(--sans);margin:0 0 10px}
+
+  /* карточки-цитаты */
+  .quote{margin:26px 0 0;padding:16px 20px;border-left:3px solid var(--ink);background:var(--card);font-size:17px;color:#22303b}
+  .quote cite{display:block;margin-top:6px;font:400 13px/1.4 var(--sans);color:var(--soft);font-style:normal}
+
+  /* агентность */
+  .levels{display:flex;flex-wrap:wrap;gap:0;margin:0 0 26px;border:1.5px solid var(--ink);background:var(--card)}
+  .levels div{flex:1 1 140px;padding:12px 14px;border-right:1px solid var(--line)}
+  .levels div:last-child{border-right:0}
+  .levels b{display:block;font:700 14px/1.3 var(--sans)}
+  .levels span{display:block;font-size:12.5px;color:var(--soft);margin-top:3px}
+
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);background:var(--card);margin:0 0 26px}
+  .kpi div{padding:16px 18px;border-right:1px solid var(--line)}
+  .kpi div:last-child{border-right:0}
+  .kpi b{display:block;font:700 24px/1.1 var(--sans);letter-spacing:-.01em}
+  .kpi span{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+
+  footer{border-top:1px solid var(--ink);padding:26px 0 40px;font:400 13px/1.5 var(--sans);color:var(--soft)}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+  @media (max-width:920px){
+    .hero .wrap{grid-template-columns:1fr;gap:36px}
+    .four{grid-template-columns:1fr}
+    .four article:nth-child(even){padding-left:0;border-left:0}
+    .two-col{grid-template-columns:1fr}
+    .kpi{grid-template-columns:1fr}
+    .kpi div{border-right:0;border-bottom:1px solid var(--line)}
+    .kpi div:last-child{border-bottom:0}
+  }
+  @media print{ nav.menu{display:none} section{padding:26px 0} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>Light &amp; Partners</b><span>бизнес по материалам курса «Директор по ИИ»</span></a>
+    <nav class="menu" aria-label="Разделы страницы">
+      <a href="#frame">Рамка</a>
+      <a href="#now">Ситуация 1</a>
+      <a href="#modules">Модули</a>
+      <a href="#states">Состояния</a>
+      <a href="#accounting">Учёт</a>
+      <a href="#ontology">Онтология</a>
+      <a href="#knowledge">Машина знаний</a>
+      <a href="#agents">Агенты</a>
+      <a href="#money">Экономика</a>
+      <a href="#next">Первый шаг</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top" class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Light &amp; Partners · сборка по учебным материалам «СКОЛКОВО · Директор по ИИ» (модули 1–2)</p>
+      <h1>Весь бизнес дизайн-бюро, разобранный по рамке курса</h1>
+      <p class="lead">Курс даёт рамку: компания — модульный конвейер, целое держит онтология, знание живёт в машине знаний, труд делится между человеком, кодом, ИИ-агентом и ML. Ниже та же компания — обмеры → проверка → доработка → передача → акт → оплата — собрана заново по этой рамке.</p>
+      <p class="lead small">Источник: папка <code>skolkovo</code> репозитория light-and-partners — 34 занятия, 844 карточки слайдов, 289 описаний кадров, 248 терминов. Факты о компании — из онтологии «Модель.owl» и артефактов репозитория.</p>
+    </div>
+    <aside class="stamp" aria-label="Что взято из курса">
+      <h2>Что взято из курса</h2>
+      <dl>
+        <div class="row"><dt>Модуль 1</dt><dd>AI-native стратегия: ситуация 1 → ситуация 2, North Star, автономность, human-on-the-loop</dd></div>
+        <div class="row"><dt>Модуль 2</dt><dd>машина знаний: модульная архитектура, онтология, данные, роли, решения</dd></div>
+        <div class="row"><dt>Модульная архитектура</dt><dd>А. Доманицкий, 24.12 — продукт модуля, границы, стандарт результата, карта состояний, учёт</dd></div>
+        <div class="row"><dt>Онтология</dt><dd>Д. Гуреев, 25.12 — от факта к графу знаний, правила OWL</dd></div>
+        <div class="row"><dt>Данные и роли</dt><dd>Ю. Клочко, 26.12 — от инвентаризации к модели бизнеса; О. Майтак, 26.12 — данные, роли, решения</dd></div>
+        <div class="row"><dt>Машина знаний</dt><dd>Н. Верховский, 24–26.12; Р. Нейчев, 25.12 — «сильной модели мало»</dd></div>
+      </dl>
+    </aside>
+  </div>
+</div>
+
+<section id="frame">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">1</span><h2>Рамка курса: четыре опоры</h2></div>
+    <p class="intro">Из всех занятий для сборки бизнеса нужны четыре идеи. Остальное — детали и примеры.</p>
+    <div class="four">
+      <article>
+        <h3>Модульная архитектура</h3>
+        <p class="who2">Александр Доманицкий · 24 декабря</p>
+        <p>Компания — модуль верхнего уровня. Её можно разложить на модули: у каждого свой продукт, получатель, границы ответственности и правила взаимодействия. Модуль — «чёрный ящик» с известным входом и выходом; результат можно проверить независимо.</p>
+        <p>Граница там, где результат можно проверить и его берёт сосед. Стандартизируется результат, а не способ его получения.</p>
+      </article>
+      <article>
+        <h3>Онтология</h3>
+        <p class="who2">Дмитрий Гуреев · 25 декабря</p>
+        <p>Разным участникам нужна общая модель предметной области: факты «субъект — отношение — объект» объединяются через общие узлы в граф знаний. Правила OWL выводят новые факты из уже известных.</p>
+        <p>Вывод: целое держит онтология — компания, которая не создаст свою онтологию и не удерживает её актуальной, с ИИ разъедется.</p>
+      </article>
+      <article>
+        <h3>Машина знаний</h3>
+        <p class="who2">Николай Верховский · 24–26 декабря · Радослав Нейчев · 25 декабря</p>
+        <p>Корпоративная память хранит накопленный опыт, онтология задаёт общий язык, контекст и скилы позволяют агенту им воспользоваться. «Сильной модели мало»: сначала нужно определить, какой документ действует, где искать ответ и как проверить, что ответ следует из источника.</p>
+      </article>
+      <article>
+        <h3>Агентная трансформация</h3>
+        <p class="who2">Николай Верховский, Андрей Себрант, Юрий Клочко, Виктор Кантор, Алексей Макин, Михаил Петухов · модуль 1</p>
+        <p>Шаг развития: ситуация 1 → ситуация 2. Цель ставится выше человеческого предела; метрика — полезное действие в единицу времени; автономность растёт, человек переходит на human-on-the-loop. Уровни: чат → ассистент → агент-оператор → агент-функция → AI-native.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="now">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">2</span><h2>Ситуация 1: бизнес сегодня</h2></div>
+    <p class="intro">Дизайн-бюро Light &amp; Partners ведёт проект от договора с заказчиком до акта: обмерщик снимает размеры, архитектор проверяет версию чертежа, заказчик получает обмерный план и схему высот.</p>
+    <div class="chain" aria-label="Цепочка этапов">
+      <div class="step"><b>Договор</b><span>с заказчиком · основание проекта</span></div>
+      <div class="step"><b>Приложение</b><span>условие выезда · допуск</span></div>
+      <div class="step"><b>Заявка</b><span>обмерщик · сверка с условием</span></div>
+      <div class="step"><b>Обмеры</b><span>обмерный план · схема высот</span></div>
+      <div class="step"><b>Проверка</b><span>архитектор · замечания или одобрение</span></div>
+      <div class="step"><b>Доработка</b><span>новая версия · снова проверка</span></div>
+      <div class="step"><b>Передача</b><span>заказчику · акт</span></div>
+      <div class="step"><b>Оплата</b><span>счёт → поручение → операция → зачёт</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Кто</th><th>Роль в проекте</th><th>Что делает</th></tr></thead>
+        <tbody>
+          <tr><td><b>Заказчик</b></td><td>участник</td><td>заказывает проект, подписывает договор и приложение, получает чертежи</td></tr>
+          <tr><td><b>Дизайн-бюро</b></td><td>участник · ведёт проект</td><td>сторона договоров, заключает договор с исполнителем, поручает этапы</td></tr>
+          <tr><td><b>Обмерщик</b></td><td>специалист</td><td>заявитель заявки; исполнитель этапов «Обмеры» и «Доработка»</td></tr>
+          <tr><td><b>Архитектор</b></td><td>специалист</td><td>исполнитель этапов «Проверка» и «Передача»</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">Экономика примера: договор 480 000 ₽, расходы на субподряд 100 000 ₽, маржа 380 000 ₽ (79,2%), чистая прибыль 351 200 ₽ (73,2%). Один цикл доработки стоит 35 000 ₽; проект выдерживает 11 циклов до нулевой маржи. Источник: «Модель.owl», unit-ekonomika-proekta.xlsx.</p>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">3</span><h2>Модульная архитектура Light &amp; Partners</h2></div>
+    <p class="intro">Декомпозиция по Доманицкому: у каждого модуля — вход, продукт, получатель, границы ответственности и критерий приёмки. Модули собраны из этапов онтологии; названия — рабочие.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Модуль</th><th>Вход</th><th>Продукт модуля</th><th>Получатель</th><th>Кто исполняет</th><th>Критерий приёмки</th></tr></thead>
+        <tbody>
+          <tr><td><b>Заказ</b></td><td>обращение заказчика</td><td>договор с заказчиком + приложение</td><td>заказчик; все модули проекта</td><td>дизайн-бюро</td><td>договор подписан; приложение задаёт условие выезда</td></tr>
+          <tr><td><b>Допуск и заявка</b></td><td>условие выезда, помещение</td><td>заявка на обмеры, сверенная с условием</td><td>Обмеры</td><td>обмерщик</td><td>период в допуске; помещение совпадает</td></tr>
+          <tr><td><b>Обмеры</b></td><td>заявка</td><td>обмерный план, схема высот → версия чертежа</td><td>Проверка</td><td>обмерщик</td><td>оба результата есть; версия относится к результату</td></tr>
+          <tr><td><b>Проверка</b></td><td>версия чертежа</td><td>одобренная версия или замечание</td><td>Передача / Доработка</td><td>архитектор</td><td>без замечаний → одобрена; при замечаниях → замечание</td></tr>
+          <tr><td><b>Доработка</b></td><td>замечание</td><td>новая версия чертежа</td><td>Проверка</td><td>обмерщик</td><td>замечание устранено; новая версия заменяет прежнюю</td></tr>
+          <tr><td><b>Передача и акт</b></td><td>одобренная версия</td><td>передача + акт</td><td>заказчик</td><td>архитектор</td><td>получатель — заказчик; акт подтверждает передачу</td></tr>
+          <tr><td><b>Оплата</b></td><td>договор, акт</td><td>счёт → платёжное поручение → банковская операция → зачтено по договору</td><td>договор (финансы)</td><td>дизайн-бюро</td><td>операция зачтена по договору</td></tr>
+          <tr><td><b>Машина знаний</b></td><td>—</td><td>онтология, правила, память: Модель.owl, граф, памятка, таблица</td><td>все модули</td><td>дизайн-бюро</td><td>ответ следует из источника; правило проверяемо</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">Правила взаимодействия модулей уже есть в онтологии: у каждого этапа ровно один исполнитель-специалист; у проекта первый этап — обмеры, последний — передача; передача возможна только без замечаний; новая версия заменяет прежнюю.</p>
+    <blockquote class="quote">«Граница там, где результат можно проверить и его берёт сосед».<cite>Александр Доманицкий · модуль 2, 24 декабря</cite></blockquote>
+  </div>
+</section>
+
+<section id="states">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">4</span><h2>Карта состояний</h2></div>
+    <p class="intro">По Доманицкому: на карте состояний видно, какое событие меняет объект и какой факт подтверждает переход. Ниже — карта для главного объекта бизнеса, версии чертежа, собранная из классов онтологии.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Код</th><th>Состояние</th><th>Событие</th><th>Факт, подтверждающий переход</th><th>Кто</th></tr></thead>
+        <tbody>
+          <tr><td>К01</td><td><b>Создана</b></td><td>обмеры выполнены</td><td>обмерный план и схема высот</td><td>обмерщик</td></tr>
+          <tr><td>К02</td><td><b>На проверке</b></td><td>версия передана на проверку</td><td>проверяемая версия</td><td>архитектор</td></tr>
+          <tr><td>К03</td><td><b>Замечание</b></td><td>проверка с замечанием</td><td>замечание к версии</td><td>архитектор</td></tr>
+          <tr><td>К04</td><td><b>В доработке</b></td><td>доработка начата</td><td>устраняет замечание</td><td>обмерщик</td></tr>
+          <tr><td>К05</td><td><b>Новая версия</b></td><td>доработка завершена</td><td>результат доработки; заменяет прежнюю</td><td>обмерщик</td></tr>
+          <tr><td>К06</td><td><b>Одобрена</b></td><td>проверка без замечаний</td><td>одобряет версию</td><td>архитектор</td></tr>
+          <tr><td>К07</td><td><b>Передана</b></td><td>передача</td><td>передаваемая версия; получатель — заказчик</td><td>архитектор</td></tr>
+          <tr><td>К08</td><td><b>Закрыта</b></td><td>акт</td><td>акт подтверждает передачу</td><td>заказчик</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">Цикл К02 → К03 → К04 → К05 → К02 повторяется, пока проверка не пройдёт без замечаний. Те же объекты — договор, заявка, счёт, платёжное поручение, банковская операция — проходят свои состояния: подписан → приложение → условие выезда; оформлена → сверена с условием; выставлен → поручение → операция → зачтено по договору.</p>
+  </div>
+</section>
+
+<section id="accounting">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">5</span><h2>Учёт: три проекции одной компании</h2></div>
+    <p class="intro">Доманицкий: у компании три проекции — бизнес (правила и обещания), операции (события) и финансы (проводки и деньги). Их видно по-разному, и расхождение между ними — источник ошибок.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Проекция</th><th>Что видит</th><th>Объекты Light &amp; Partners</th></tr></thead>
+        <tbody>
+          <tr><td><b>Бизнес</b></td><td>правила, обещания</td><td>договор с заказчиком, приложение, условие выезда, акт</td></tr>
+          <tr><td><b>Операции</b></td><td>события</td><td>заявка, обмеры, проверка, замечание, доработка, передача</td></tr>
+          <tr><td><b>Финансы</b></td><td>проводки, деньги</td><td>счёт, платёжное поручение, банковская операция, зачтено по договору</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note" style="margin-top:20px">Реестр отклонений — пример по модели: договор подписан (бизнес — есть, операции и финансы — нет: обещание ещё не событие); замечание к версии (операции — есть, финансы — нет); счёт выставлен (финансы — есть, операции — нет); акт подписан (бизнес и операции — есть, финансы — нет); банковская операция зачтена по договору (финансы — есть, операции — нет).</p>
+  </div>
+</section>
+
+<section id="ontology">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">6</span><h2>Онтология: данные → роли → решения</h2></div>
+    <p class="intro">По Майтаку и Гурееву: онтология связывает показатель с источником, а решение — с данными и ролью. В Light &amp; Partners онтология уже есть — «Модель.owl»: 31 класс, 19 связей SubClassOf, 46 объектных свойств, 20 свойств-значений.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Решение</th><th>Кто решает</th><th>На каких данных</th><th>Правило модели</th></tr></thead>
+        <tbody>
+          <tr><td>Заявка сверена с условием</td><td>обмерщик</td><td>заявка: помещение, период; условие: допуск, помещение</td><td>«сверяется с»</td></tr>
+          <tr><td>Версия одобрена или на доработку</td><td>архитектор</td><td>проверяемая версия, замечание</td><td>без замечаний → передача; при замечаниях → доработка</td></tr>
+          <tr><td>Чертежи переданы заказчику</td><td>архитектор</td><td>передаваемая версия, получатель</td><td>получатель — заказчик</td></tr>
+          <tr><td>Передача подтверждена</td><td>заказчик</td><td>акт</td><td>акт подтверждает передачу</td></tr>
+          <tr><td>Оплата зачтена</td><td>финансы</td><td>счёт, платёжное поручение, банковская операция</td><td>операция зачтена по договору</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note" style="margin-top:20px">Что выводит модель: цепь «основаниеПроекта ∘ заказчикДоговора ⊑ заказчик» даёт заказчика проекта; цепь «выполняет ∘ получатель ⊑ передаётЧертежи» — того, кто передаёт чертежи; обратные свойства связывают заказчика с проектом и исполнителя с этапом; кардинальности — ровно один исполнитель у этапа, ровно один результат у версии, ровно одно помещение у заявки и у условия выезда, ровно один корпус у помещения; «заменяет версию» асимметрично и иррефлексивно.</p>
+    <blockquote class="quote">«Компания, которая не создаст собственную онтологию и не будет её удерживать актуальной во времени, с ИИ разъедется: свою часть теперь быстро меняет каждый, а целое не держит никто».<cite>Александр Доманицкий · модуль 2, 24 декабря</cite></blockquote>
+  </div>
+</section>
+
+<section id="knowledge">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">7</span><h2>Машина знаний: что уже есть и чего не хватает</h2></div>
+    <p class="intro">Машина знаний — это корпоративная память, общий язык (онтология), контекст и скилы. У Light &amp; Partners часть уже собрана — остальное предстоит.</p>
+    <div class="two-col">
+      <div>
+        <p class="col-title">Есть в репозитории</p>
+        <ul class="list have">
+          <li><b>Онтология «Модель.owl»</b> — классы, свойства, ограничения, правила вывода</li>
+          <li><b>Граф онтологии</b> — интерактивный и статичный: общий язык компании в наглядном виде</li>
+          <li><b>Памятка обмерщика</b> — регламент шагов и результатов</li>
+          <li><b>Расчётная таблица</b> — юнит-экономика, циклы доработки, реестр оплат</li>
+          <li><b>Схема работы и сайт</b> — описание процесса и результата для заказчика</li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">Чего пока нет</p>
+        <ul class="list gap">
+          <li><b>Журнал решений и история изменений</b> — кто, когда и на каком основании решил</li>
+          <li><b>Карта состояний как рабочий артефакт</b> — состояния объектов и события переходов</li>
+          <li><b>Реестр отклонений</b> — где расходятся операции, финансы и бизнес</li>
+          <li><b>Проверки и evals</b> — набор вопросов «с ответом» и «без ответа», сравнение с простым поиском</li>
+          <li><b>Контекст и скилы агента</b> — что агент читает, какие правила исполняет, что проверяет</li>
+          <li><b>Владельцы данных</b> — кто отвечает за смысл показателя и пополнение памяти</li>
+        </ul>
+      </div>
+    </div>
+    <blockquote class="quote">«Сильной модели мало»: сначала нужно определить, какой документ действует, где искать ответ и как проверить, что ответ следует из источника.<cite>Радослав Нейчев · модуль 2, 25 декабря</cite></blockquote>
+  </div>
+</section>
+
+<section id="agents">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">8</span><h2>Разделение труда: человек, код, ИИ-агент, ML</h2></div>
+    <p class="intro">По курсу агент нужен там, где решение по ситуации и несколько шагов; жёсткий пайплайн закрывает код, прогноз — классический ML. Человек переходит на human-on-the-loop и остаётся архитектором смыслов.</p>
+    <div class="levels" aria-label="Уровни агентности">
+      <div><b>Чат</b><span>вопрос — ответ</span></div>
+      <div><b>Ассистент</b><span>помогает человеку</span></div>
+      <div><b>Агент-оператор</b><span>управляет задачами</span></div>
+      <div><b>Агент-функция</b><span>отвечает за результат</span></div>
+      <div><b>AI-native</b><span>цель и путь выбирает система</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Шаг</th><th>Человек</th><th>Код</th><th>ИИ-агент</th><th>ML</th></tr></thead>
+        <tbody>
+          <tr><td><b>Заявка</b></td><td>обмерщик оформляет</td><td>сверка с условием выезда: даты, помещение</td><td>черновик заявки</td><td>—</td></tr>
+          <tr><td><b>Обмеры</b></td><td>обмерщик</td><td>версия чертежа: номер, результат</td><td>контроль полноты: план и схема высот</td><td>—</td></tr>
+          <tr><td><b>Проверка</b></td><td>архитектор — на loop</td><td>кардинальности, целостность</td><td>предпроверка версии</td><td>поиск аномалий</td></tr>
+          <tr><td><b>Доработка</b></td><td>обмерщик</td><td>замена версии</td><td>сопоставление замечаний и правок</td><td>—</td></tr>
+          <tr><td><b>Передача и акт</b></td><td>архитектор, заказчик</td><td>акт, комплектность</td><td>контроль комплектности</td><td>—</td></tr>
+          <tr><td><b>Оплата</b></td><td>—</td><td>счёт → поручение → операция → зачёт</td><td>—</td><td>сверка сумм</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note" style="margin-top:20px">Четыре типа работы между артефактами (Гуреев): операции по правилам — код; поиск зависимостей — ML; трансформация — генеративные модели; проектирование деятельности — агент. Human-in-the-loop как шлагбаум в каждом чекпоинте — структурная ошибка (Себрант): человек остаётся на loop и отвечает за смысл.</p>
+  </div>
+</section>
+
+<section id="money">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">9</span><h2>Экономика и бизнес-эффекты</h2></div>
+    <p class="intro">По Доманицкому вклад агента считается по P&amp;L модуля, а не по показателю агента; по Верховскому мера — полезное действие в единицу времени и Δmax по всем узлам цепочки. Ниже — экономика одного проекта из расчётной таблицы.</p>
+    <div class="kpi">
+      <div><b>480 000 ₽</b><span>выручка — договор с заказчиком</span></div>
+      <div><b>100 000 ₽</b><span>расходы на субподряд: обмеры, проверка, доработка, передача</span></div>
+      <div><b>79,2%</b><span>маржинальная прибыль — 380 000 ₽</span></div>
+      <div><b>351 200 ₽</b><span>чистая прибыль — 73,2% (налог 6% — допущение)</span></div>
+      <div><b>35 000 ₽</b><span>стоимость одного цикла доработки</span></div>
+      <div><b>11</b><span>циклов доработки до нулевой маржи</span></div>
+    </div>
+    <p class="tbl-note">Что меняет агентная трансформация: стоимость цикла доработки, время цикла и число возвратов. Три стратегии по Гурееву: личная эффективность, локальная оптимизация (+15–20%), пересборка процессов под машину-исполнителя. Стоимость токенов — часть стоимости решения: стоимость недетерминирована, поэтому задачу сводят к коду, который можно проверить заранее.</p>
+  </div>
+</section>
+
+<section id="next" style="border-bottom:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">10</span><h2>North Star и первый шаг</h2></div>
+    <p class="intro">Ситуация 1 — люди делают шаги, циклы доработки стоят денег. Ситуация 2 — агентная компания: агенты выполняют модули, человек — архитектор смыслов на loop; цель ставится выше человеческого предела, а метрика — полезное действие в единицу времени.</p>
+    <div class="two-col">
+      <div>
+        <p class="col-title">Что уже готово</p>
+        <ul class="list have">
+          <li><b>Онтология процесса</b> — «Модель.owl» и граф</li>
+          <li><b>Описание модулей и правил</b> — схема работы и этапы</li>
+          <li><b>Экономика</b> — юнит-экономика и циклы доработки</li>
+          <li><b>Регламент шага</b> — памятка обмерщика</li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">Первый шаг</p>
+        <ul class="list gap">
+          <li><b>Карта состояний</b> — зафиксировать события и факты переходов версии чертежа</li>
+          <li><b>Журнал решений</b> — кто, когда, на каком основании</li>
+          <li><b>Пилот на одном модуле</b> — например, «Проверка»: агент предпроверяет, архитектор решает</li>
+          <li><b>Проверки и evals</b> — набор вопросов с ответом и без ответа</li>
+          <li><b>Метрика</b> — число циклов доработки, время цикла, маржа</li>
+        </ul>
+      </div>
+    </div>
+    <blockquote class="quote">Трансформацию можно начать из любого места компании с любой комфортной скоростью её распространения.<cite>Александр Доманицкий · модуль 2, 24 декабря</cite></blockquote>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Light &amp; Partners · сборка по учебным материалам курса «СКОЛКОВО · Директор по ИИ» · папка skolkovo репозитория light-and-partners</span>
+    <span>Источники: skolkovo/README.md · summaries.md · m2/slides/domanitsky · gureev · klochko · maytak · Модель.owl</span>
+  </div>
+</footer>
+
+</body>
+</html>
